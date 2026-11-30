@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Loading Markdown Content in Windows Forms Markdown Viewer | Syncfusion®
+title: Loading Content in Windows Forms Markdown Viewer | Syncfusion®
 description: Load Markdown strings, local files, file URIs, and HTTP or HTTPS URLs in the Windows Forms Markdown Viewer.
 platform: windowsforms
 control: SfMarkdownViewer

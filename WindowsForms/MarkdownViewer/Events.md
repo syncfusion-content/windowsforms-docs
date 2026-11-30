@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Events in Windows Forms Markdown Viewer | Syncfusion®
-description: Handle hyperlink activation and Markdown source changes in the Windows Forms Markdown Viewer.
+description: Learn how to handle hyperlink activation and Markdown source changes in the Syncfusion® Windows Forms Markdown Viewer control.
 platform: windowsforms
 control: SfMarkdownViewer
 documentation: ug

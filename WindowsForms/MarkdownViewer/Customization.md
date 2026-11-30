@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Customization in Windows Forms Markdown Viewer | Syncfusion®
-description: Customize Markdown element colors, fonts, and backgrounds in the Windows Forms Markdown Viewer.
+description: Learn how to customize Markdown element colors, fonts, and backgrounds in the Syncfusion® Windows Forms Markdown Viewer control.
 platform: windowsforms
 control: SfMarkdownViewer
 documentation: ug
@@ -9,23 +9,26 @@ documentation: ug
 
 # Customization in Windows Forms Markdown Viewer
 
-Use the [`Style`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_Style) property of the [`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html) control to customize the appearance of rendered Markdown elements. [`MarkdownStyle`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.MarkdownStyle.html) provides these settings. Style sizes use CSS pixels.
+The [`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html) control provides a flexible styling system through its [`Style`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_Style) property, which exposes a [`MarkdownStyle`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.MarkdownStyle.html) object. Use it to customize the appearance of rendered Markdown elements. Style sizes use CSS pixels.
 
-## Markdown style settings
+## Style settings for Markdown Viewer
 
-`MarkdownStyle` provides settings for the document background and these elements:
+The `MarkdownStyle` class provides style customization for the document background and Markdown elements through these properties:
 
-* `ParagraphStyle` – Paragraph text
-* `HeaderStyle` and `H1Style` through `H6Style` – Headings
-* `LinkStyle` – Hyperlinks
-* `ListStyle` – Ordered and unordered lists
-* `TableStyle` – Table background, borders, headers, and content
-* `CodeBlockStyle` and `InlineQuoteStyle` – Fenced code blocks and inline code
-* `BlockQuoteStyle` – Block quotes
-* `ThematicStyle` – Horizontal rules
-* `MermaidStyle` – Mermaid diagram background and border
+* `BackColor` – Sets the background color of the rendered document.
+* `ParagraphStyle` – Defines the style for paragraph text.
+* `HeaderStyle` – Defines the default style for headings.
+* `H1Style` to `H6Style` – Defines styles for individual heading levels.
+* `ListStyle` – Applies to ordered and unordered lists.
+* `TableStyle` – Applies to tables, including header and content cells.
+* `BlockQuoteStyle` – Styles block quotes.
+* `InlineQuoteStyle` – Styles inline code.
+* `ThematicStyle` – Styles horizontal rules.
+* `LinkStyle` – Defines hyperlink appearance.
+* `CodeBlockStyle` – Applies to fenced code blocks.
+* `MermaidStyle` – Customizes Mermaid diagram background and border.
 
-Each element style supports `ForeColor` and `Font`. Depending on the style type, you can also set background or border properties. For example, `TableStyle.HeaderStyle` and `TableStyle.ContentStyle` customize table cells.
+Each element style provides properties appropriate to its content, such as font, foreground, background, or border settings.
 
 ## Customize element styles
 

@@ -22,7 +22,7 @@ In Visual Studio, create a Windows Forms App project and select a target framewo
 2. Search for `Syncfusion.SfMarkdownViewer.WinForms` and install the package
 3. Restore the project packages
 
-The control uses the Microsoft Edge WebView2 Runtime to render content. Install the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) on target computers where it is not already available.
+The control uses the Microsoft Edge WebView2 Runtime to render content. Install the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/?form=MA13LH&cs=3167299760) on target computers where it is not already available.
 
 ## Assembly deployment
 

@@ -1,7 +1,7 @@
 ---
 layout: post
-title: Mermaid Diagram Support in Windows Forms Markdown Viewer | Syncfusion®
-description: Render Mermaid diagrams from Markdown code blocks in the Windows Forms Markdown Viewer.
+title: Mermaid Support in Windows Forms Markdown Viewer | Syncfusion®
+description: Learn how to render Mermaid diagrams from Markdown code blocks and customize their appearance in the Syncfusion® Windows Forms Markdown Viewer.
 platform: windowsforms
 control: SfMarkdownViewer
 documentation: ug
@@ -28,7 +28,9 @@ flowchart TD
     C -->|No| E[Render Plain Markdown]
     D --> F[Display Enhanced Output]
     E --> F
-```";
+
+```
+";
 
 {% endhighlight %}
 {% endtabs %}
