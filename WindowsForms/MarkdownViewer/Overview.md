@@ -19,4 +19,4 @@ The [Windows Forms Markdown Viewer](https://www.syncfusion.com/winforms-ui-contr
 * **Style customization** – Changes the appearance of Markdown elements through `MarkdownStyle`
 * **Mermaid diagrams** – Renders Mermaid code blocks as diagrams
 
-![Markdown Viewer overview](Overview_images/windows-forms-markdownviewer-overview.png)
+![Markdown Viewer overview](Overview_images/windows-forms-markdownviewer-overview.png) 
