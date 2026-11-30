@@ -9,7 +9,7 @@ documentation: ug
 
 # About Syncfusion® Windows Forms Markdown Viewer Control
 
-The [Windows Forms Markdown Viewer](https://www.syncfusion.com/winforms-ui-controls/markdown-viewer), implemented by the [`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html) control, displays Markdown content as a formatted, scrollable document in a Windows Forms application. Use it to show documentation, release notes, or other Markdown content.
+The Windows Forms Markdown Viewer, implemented by the [`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html) control, displays Markdown content as a formatted, scrollable document in a Windows Forms application. Use it to show documentation, release notes, or other Markdown content. For information about the available Syncfusion Windows Forms controls, see the [Windows Forms UI controls page](https://www.syncfusion.com/winforms-ui-controls).
 
 ## Key features
 

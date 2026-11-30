@@ -10,7 +10,7 @@ keywords: windows forms markdown viewer, syncfusion markdown viewer, sfmarkdownv
 
 # Getting Started with Windows Forms Markdown Viewer
 
-This section explains how to add the [Windows Forms Markdown Viewer](https://www.syncfusion.com/winforms-ui-controls/markdown-viewer) ([`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html)) control to a Windows Forms application and display Markdown content.
+This section explains how to add the Windows Forms Markdown Viewer ([`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html)) control to a Windows Forms application and display Markdown content.
 
 ## Create a Windows Forms project
 
@@ -22,7 +22,7 @@ In Visual Studio, create a Windows Forms App project and select a target framewo
 2. Search for `Syncfusion.SfMarkdownViewer.WinForms` and install the package
 3. Restore the project packages
 
-The control uses the Microsoft Edge WebView2 Runtime to render content. Install the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/?form=MA13LH&cs=3167299760) on target computers where it is not already available.
+The control uses the Microsoft Edge WebView2 Runtime to render content.
 
 ## Assembly deployment
 
@@ -83,4 +83,4 @@ Used to define major sections within your Markdown content."
 {% endhighlight %}
 {% endtabs %}
 
-For details on assigning Markdown strings, files, and URLs, see [Loading Markdown Content](Loading-Content). For a feature overview, see the [Windows Forms Markdown Viewer feature tour](https://www.syncfusion.com/winforms-ui-controls/markdown-viewer).
+For details on assigning Markdown strings, files, and URLs, see [Loading Markdown Content](Loading-Content). For a feature overview of Syncfusion Windows Forms controls, see the [Windows Forms UI controls feature tour](https://www.syncfusion.com/winforms-ui-controls).

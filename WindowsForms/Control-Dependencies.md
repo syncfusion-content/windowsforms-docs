@@ -2750,7 +2750,7 @@ Microsoft.Web.WebView2
 </tr>
 </table>
 
-The Microsoft Edge WebView2 Runtime must be installed on target computers. Install it from the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/?form=MA13LH&cs=3167299760) page.
+The Microsoft Edge WebView2 Runtime must be installed on target computers.
 
 ## SfNumericTextBox
 
