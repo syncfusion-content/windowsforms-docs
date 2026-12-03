@@ -1,25 +1,24 @@
 ---
 layout: post
-title: Getting Started with Syncfusion® A2UI for .NET MAUI | Syncfusion®
-description: Step-by-step guide to install the Syncfusion® A2UI for .NET MAUI package and render your first A2UI v0.9 surface as a Syncfusion® .NET MAUI control.
+title: Getting Started with Syncfusion® A2UI for WinForms | Syncfusion®
+description: Step-by-step guide to install Syncfusion® A2UI for WinForms and render your first A2UI v0.9 surface using Syncfusion® WinForms controls.
 control: A2UI Getting Started
-platform: MAUI
+platform: WinForms
 documentation: ug
 ---
 
-# Getting Started with Syncfusion® A2UI for .NET MAUI
+# Getting Started with Syncfusion® A2UI for WinForms
 
-This section explains the steps to add and configure the [Syncfusion® A2UI for .NET MAUI](https://a2ui.org/specification/v0.9-a2ui/) package in a .NET MAUI application. Follow the steps below to integrate the A2UI renderer and render A2UI v0.9 content using Syncfusion® .NET MAUI controls.
+This section explains the steps to add and configure [Syncfusion® A2UI for WinForms](https://a2ui.org/specification/v0.9-a2ui/) in a WinForms application. Follow the steps below to integrate the A2UI renderer and render A2UI v0.9 content using Syncfusion® WinForms controls.
 
-The Syncfusion® A2UI for .NET MAUI package converts streamed [A2UI v0.9](https://a2ui.org/specification/v0.9-a2ui/) messages into a `SurfaceModel` that is rendered as Syncfusion® .NET MAUI controls - **DataGrid**, **Chart**, **Scheduler**, **Calendar**, **RichTextEditor**, **PdfViewer**, **TreeView**, **Maps**, **Gauges**, and more.
+The package converts streamed [A2UI v0.9](https://a2ui.org/specification/v0.9-a2ui/) messages into a `SurfaceModel` that is rendered as native WinForms controls, including `DataGrid`, `Chart`, `Scheduler`, `Calendar`, `TreeView`, `Gauges`, and more.
 
 The runtime is composed of two NuGet packages:
 
-- [Syncfusion.A2UI.Core](https://www.nuget.org/packages/Syncfusion.A2UI.Core) - the framework-agnostic A2UI v0.9 engine.
-- [Syncfusion.Maui.A2UI](https://www.nuget.org/packages/Syncfusion.Maui.A2UI) - the .NET MAUI renderer that adds Syncfusion® .NET MAUI control adapters on top of the engine. When you register the combined catalog via `UseA2UIWithSyncfusionComponents()`, it transitively brings in every Syncfusion® MAUI control package it depends on (`Syncfusion.Maui.DataGrid`, `Syncfusion.Maui.Charts`, `Syncfusion.Maui.Scheduler`, `Syncfusion.Maui.Core`, and more).
+- [Syncfusion.A2UI.Core](https://www.nuget.org/packages/Syncfusion.A2UI.Core): The framework-independent A2UI v0.9 engine.
+- `Syncfusion.A2UI.WinForms`: The WinForms renderer that adds 59 Syncfusion® WinForms control adapters and 26 basic A2UI catalog primitives on top of the engine. When you register the components using `BasicCatalogSetup.RegisterAll()` and `SyncfusionComponentRegistration.RegisterAll()`, it brings in the Syncfusion® WinForms control packages it depends on, including `DataGrid`, `Chart`, `Scheduler`, `Diagram`, `Maps`, `Gauges`, `TreeView`, `Spreadsheet`, and more.
 
-> Syncfusion® A2UI for .NET MAUI is currently in **preview (beta)** and will be published on NuGet under the package `Syncfusion.Maui.A2UI` (with `Syncfusion.A2UI.Core` as a transitive dependency).
-
+> Syncfusion® A2UI for WinForms is currently in **preview (beta)** and will be published on NuGet under the package `Syncfusion.A2UI.WinForms` (with `Syncfusion.A2UI.Core` as a transitive dependency).
 {% tabcontents %}
 {% tabcontent Visual Studio %}
 
@@ -27,20 +26,21 @@ The runtime is composed of two NuGet packages:
 
 Before proceeding, ensure the following are set up:
 
-1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
-2. Set up a .NET MAUI environment with Visual Studio 2022 v17.12 or later.
+1. Install the **.NET 8**, **.NET 10**, or **.NET 11** SDK.
+2. Install Visual Studio 2022 with the Windows desktop and platform tools required by the project.
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: Create a new WinForms project
 
-1. Go to **File > New > Project** and choose the **.NET MAUI App** template.
-2. Name the project and choose a location. Then, click **Next**.
-3. Select the .NET framework version and click **Create**.
+1. Select **File > New > Project**.
+2. Choose the appropriate **WinForms application** template.
+3. Enter the project name and location.
+4. Select .NET 8, .NET 10, or .NET 11, and create the project.
 
-## Step 2: Install the Syncfusion<sup>®</sup> .NET MAUI A2UI NuGet package
+## Step 2: Install the Syncfusion® WinForms A2UI NuGet package
 
 1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**.
-2. Search for [Syncfusion.Maui.A2UI](https://www.nuget.org/packages/Syncfusion.Maui.A2UI) and install the latest version.
-3. Ensure the necessary dependencies are installed correctly, and the project is restored.
+2. Search for `Syncfusion.A2UI.WinForms` and install the latest compatible version.
+3. Restore and build the project.
 
 {% endtabcontent %}
 {% tabcontent Visual Studio Code %}
@@ -49,23 +49,25 @@ Before proceeding, ensure the following are set up:
 
 Before proceeding, ensure the following are set up:
 
-1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
-2. Set up a .NET MAUI environment with Visual Studio Code.
-3. Ensure that the .NET MAUI workloads are installed and configured as described [here](https://learn.microsoft.com/en-us/dotnet/maui/get-started/installation?view=net-maui-9.0&tabs=visual-studio-code).
+1. Install the **.NET 8**, **.NET 10**, or **.NET 11** SDK.
+2. Install Visual Studio Code and C# Dev Kit.
+3. Install the Windows desktop and platform tools required by the existing project.
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: Create a new WinForms project
 
-1. Open the Command Palette by pressing **Ctrl+Shift+P** and type **.NET:New Project** and press Enter.
-2. Choose the **.NET MAUI App** template.
-3. Select the project location, type the project name and press Enter.
-4. Then choose **Create project**
+Open the Command Palette, select **.NET: New Project**, and choose the appropriate WinForms template. For WinUI, an existing WinUI 3 project created with the Windows App SDK templates can also be used.
 
-## Step 2: Install the Syncfusion<sup>®</sup> .NET MAUI A2UI NuGet package
+## Step 2: Install the Syncfusion® WinForms A2UI NuGet package
 
-1. Press <kbd>Ctrl</kbd> + <kbd>`</kbd> (backtick) to open the integrated terminal in Visual Studio Code.
-2. Ensure you're in the project root directory where your .csproj file is located.
-3. Run the command `dotnet add package Syncfusion.Maui.A2UI` to install the Syncfusion<sup>®</sup> A2UI for .NET MAUI package.
-4. To ensure all dependencies are installed, run `dotnet restore`.
+Open the integrated terminal in the project directory and run:
+
+{% tabs %}
+{% highlight powershell %}
+dotnet add package Syncfusion.A2UI.WinForms
+dotnet restore
+dotnet build
+{% endhighlight %}
+{% endtabs %}
 
 {% endtabcontent %}
 {% tabcontent JetBrains Rider %}
@@ -74,204 +76,211 @@ Before proceeding, ensure the following are set up:
 
 Before proceeding, ensure the following are set up:
 
-1. Install [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or later.
-2. Set up a .NET MAUI environment with JetBrains Rider 2024.3 or later.
-3. Make sure the MAUI workloads are installed and configured as described [here](https://www.jetbrains.com/help/rider/MAUI.html#before-you-start).
+1. Install the **.NET 8**, **.NET 10**, or **.NET 11** SDK.
+2. Install a Rider version that supports the selected target framework and Windows desktop project.
+3. Install the Windows desktop and platform tools required by the project.
 
-## Step 1: Create a new .NET MAUI project
+## Step 1: Create a new WinForms project
 
-1. Go to **File > New Solution,** Select .NET (C#) and choose the .NET MAUI App template.
-2. Enter the Project Name, Solution Name, and Location.
-3. Select the .NET framework version and click Create.
+Create or open the WinForms solution and select .NET 8, .NET 10, or .NET 11 as the target framework.
 
-## Step 2: Install the Syncfusion<sup>®</sup> .NET MAUI A2UI NuGet package
+## Step 2: Install the Syncfusion® WinForms A2UI NuGet package
 
-1. In **Solution Explorer,** right-click the project and choose **Manage NuGet Packages.**
-2. Search for [Syncfusion.Maui.A2UI](https://www.nuget.org/packages/Syncfusion.Maui.A2UI) and install the latest version.
-3. Ensure the necessary dependencies are installed correctly, and the project is restored. If not, Open the Terminal in Rider and manually run: `dotnet restore`
+1. Open **Manage NuGet Packages** for the project.
+2. Search for `Syncfusion.A2UI.WinForms` and install the latest compatible version.
+3. Restore and build the project.
 
 {% endtabcontent %}
 {% endtabcontents %}
 
-> The Syncfusion® .NET MAUI control packages the renderer depends on (`Syncfusion.Maui.DataGrid`, `Syncfusion.Maui.Charts`, `Syncfusion.Maui.Scheduler`, `Syncfusion.Maui.Core`, etc.) come in transitively from `Syncfusion.Maui.A2UI`. No separate `dotnet add package` is needed. See [Supported Components](./supported-components) for the full list of control families the agent can render.
+> The required Syncfusion® WinForms control packages are restored with or referenced by the A2UI package according to its package dependencies. See [Supported Components](./supported-components) for the complete component catalog.
 
 ## Register the A2UI service
 
-Open **MauiProgram.cs** and call `UseA2UIWithSyncfusionComponents()` on the `MauiAppBuilder`. This single call registers the A2UI Core engine, the combined Syncfusion® catalog (18 basic primitives + 56 Syncfusion® .NET MAUI control schemas), and the `SurfaceHost` in one step.
+Register the basic A2UI components and Syncfusion WinForms component renderers. Combine their schemas into a catalog, and create a `MessageProcessor` to process A2UI messages.
 
 {% tabs %}
 {% highlight C# %}
 
-using Syncfusion.Maui.A2UI.SyncfusionComponents;
-using Syncfusion.Maui.Core.Hosting;
+using Syncfusion.A2UI.Core.Catalog;
+using Syncfusion.A2UI.Core.Processing;
+using Syncfusion.A2UI.WinForms.Catalog;
+using Syncfusion.A2UI.WinForms.SyncfusionComponents;
 
-builder.ConfigureSyncfusionCore();
-builder.UseA2UIWithSyncfusionComponents();
+private static MessageProcessor CreateProcessor()
+{
+    SyncfusionComponentRegistration.RegisterAll();
+    BasicCatalogSetup.RegisterAll();
+
+    var schemas = new List<IComponentSchema>(SyncfusionComponentFactory.AllSchemas);
+
+    schemas.AddRange(Syncfusion.A2UI.Core.BasicCatalog.BasicComponents.All);
+
+    var catalog = new Catalog("winforms-app3", schemas, Syncfusion.A2UI.Core.BasicCatalog.BasicFunctions.All);
+
+    return new MessageProcessor(new[] { catalog }, _ => { });
+}
 
 {% endhighlight %}
 {% endtabs %}
 
 ## Register the Syncfusion® license key
 
-The Syncfusion® .NET MAUI components require a valid license key to be registered before they render without a trial-license. The A2UI adapters call into the same components under the hood, so a registered key is required even when the UI is generated by an agent.
+The Syncfusion® WinForms components require a valid license key to be registered before they render without a trial-license. The A2UI adapters call into the same components under the hood, so a registered key is required even when the UI is generated by an agent.
 
-For instructions on generating and registering a license key, see [Register License Key in a .NET MAUI application](https://help.syncfusion.com/maui/licensing).
+For instructions on generating and registering a license key, see [Register License Key in a WinForms application](https://help.syncfusion.com/windowsforms/licensing/overview).
+
+{% tabs %}
+{% highlight C# %}
+using Syncfusion.Licensing;
+
+SyncfusionLicenseProvider.RegisterLicense("YOUR LICENSE KEY");
+{% endhighlight %}
+{% endtabs %}
 
 ## Import the A2UI namespace
 
-Add the following namespace in your XAML or C#.
- 
+Add the following namespace in XAML or C#.
+
 {% tabs %}
-{% highlight XAML %}
- 
-xmlns:a2ui="clr-namespace:Syncfusion.Maui.A2UI.Hosting;assembly=Syncfusion.Maui.A2UI"
- 
-{% endhighlight %}
 {% highlight C# %}
- 
-using System.Text.Json;
-using Syncfusion.A2UI.Core.Common;
-using Syncfusion.A2UI.Core.Serialization;
-using Syncfusion.Maui.A2UI.Hosting;
- 
+using Syncfusion.A2UI.WinForms.Hosting;
 {% endhighlight %}
 {% endtabs %}
 
-## Render your first MAUI A2UI surface
+## Render your first WinForms A2UI surface
 
-Open **MainPage.xaml** and add an `<a2ui:A2uiSurface>` view.
+
+Open `MainForm.cs`. Parse the A2UI JSON, process the generated messages using `MessageProcessor`, retrieve the surface from the processor model, and attach the surface to the `A2uiSurface` control.
+
 
 {% tabs %}
-{% highlight XAML hl_lines="4" %}
-
-<ScrollView>
-  <VerticalStackLayout Spacing="12" Padding="12">
-    <Label Text="SyncfusionDataGrid via A2UI" FontSize="22" FontAttributes="Bold" />
-      <a2ui:A2uiSurface x:Name="OrdersSurface" />
-  </VerticalStackLayout>
-</ScrollView>
-
-{% endhighlight %}
-
 {% highlight C# %}
 
 using System.Text.Json;
-using Syncfusion.A2UI.Core.Common;
+using Syncfusion.A2UI.Core.Processing;
 using Syncfusion.A2UI.Core.Serialization;
-using Syncfusion.Maui.A2UI.Hosting;
+using Syncfusion.A2UI.WinForms.Hosting;
+using WinForms = System.Windows.Forms;
 
- private readonly SurfaceHost _host;
- public MainPage(SurfaceHost host)
- {
-    InitializeComponent();
-    _host = host;
- }
- 
-protected override void OnAppearing()
+public sealed class MainForm : WinForms.Form
 {
-    base.OnAppearing();
-    try { _host.Processor.Model.DeleteSurface("orders"); } catch { /* surface didn't exist */ }
-    var messages = A2uiJson.ParseMessages(JsonDocument.Parse(Json).RootElement);
-    _host.Processor.ProcessMessages(messages);
-    var surface = _host.Processor.Model.GetSurface("orders");
-    OrdersSurface.Host = _host;
-    OrdersSurface.Surface = surface;
-    OrdersSurface.Rebuild();
- }
+    private const string SurfaceId = "orders";
 
-private const string Json = """
-{
-  "version": "v0.9",
-  "messages": [
-    { "version": "v0.9", "createSurface": { "surfaceId": "orders", "catalogId": "syncfusion-maui", "sendDataModel": true } },
-    { "version": "v0.9", "updateDataModel": {
-       "surfaceId": "orders",
-        "path": "/orders",
-        "value": [
-          { "OrderID": 10248, "CustomerID": "VINET",  "Freight":  32.38, "OrderDate": "1996-07-04", "ShipCountry": "France"     },
-          { "OrderID": 10249, "CustomerID": "TOMSP",  "Freight":  11.61, "OrderDate": "1996-07-05", "ShipCountry": "Germany"    },
-          { "OrderID": 10250, "CustomerID": "HANAR",  "Freight":  65.83, "OrderDate": "1996-07-08", "ShipCountry": "Brazil"     },
-          { "OrderID": 10251, "CustomerID": "VICTE",  "Freight":  41.34, "OrderDate": "1996-07-08", "ShipCountry": "France"     },
-          { "OrderID": 10252, "CustomerID": "SUPRD",  "Freight":  51.30, "OrderDate": "1996-07-09", "ShipCountry": "Belgium"    },
-          { "OrderID": 10253, "CustomerID": "HANAR",  "Freight":  58.17, "OrderDate": "1996-07-10", "ShipCountry": "Brazil"     },
-          { "OrderID": 10254, "CustomerID": "CHOPS",  "Freight":  22.98, "OrderDate": "1996-07-11", "ShipCountry": "Switzerland"},
-          { "OrderID": 10255, "CustomerID": "RICSU",  "Freight": 148.33, "OrderDate": "1996-07-12", "ShipCountry": "Switzerland"},
-          { "OrderID": 10256, "CustomerID": "WELLI",  "Freight":  13.97, "OrderDate": "1996-07-15", "ShipCountry": "Brazil"     },
-          { "OrderID": 10257, "CustomerID": "HILAA",  "Freight":  81.91, "OrderDate": "1996-07-16", "ShipCountry": "Venezuela"  },
-          { "OrderID": 10258, "CustomerID": "ERNSH",  "Freight": 140.51, "OrderDate": "1996-07-17", "ShipCountry": "Austria"    },
-          { "OrderID": 10259, "CustomerID": "CENTC",  "Freight":   3.25, "OrderDate": "1996-07-18", "ShipCountry": "Mexico"     },
-          { "OrderID": 10260, "CustomerID": "OTTIK",  "Freight":  55.09, "OrderDate": "1996-07-19", "ShipCountry": "Germany"    },
-          { "OrderID": 10261, "CustomerID": "QUEDE",  "Freight":   3.05, "OrderDate": "1996-07-19", "ShipCountry": "Brazil"     },
-          { "OrderID": 10262, "CustomerID": "RATTC",  "Freight":  48.29, "OrderDate": "1996-07-22", "ShipCountry": "USA"        }
-        ]
-    }},
+    private readonly MessageProcessor _processor;
+    private readonly A2uiSurface _ordersSurface;
 
-   { "version": "v0.9", "updateDataModel": {
-      "surfaceId": "orders",
-      "path": "/selectedRowJson",
-      "value": ""
-   }},
-
-   { "version": "v0.9", "updateComponents": {
-      "surfaceId": "orders",
-      "components": [
-      {
-        "id": "root",
-        "component": "Column",
-        "children": ["grid", "selected-json"]
-      },
-      {
-        "id": "grid",
-        "component": "SyncfusionDataGrid",
-        "dataSource": { "path": "/orders" },
-        "columns": [
-          { "mappingName": "OrderID", "headerText": "Order ID", "textAlign": "end", "format": "N0" },
-          { "mappingName": "CustomerID", "headerText": "Customer" },
-          { "mappingName": "Freight", "headerText": "Freight", "textAlign": "end", "format": "C2" },
-          { "mappingName": "OrderDate", "headerText": "Order Date" },
-          { "mappingName": "ShipCountry", "headerText": "Ship Country" }
-        ],
-        "selectionMode": "single",
-        "columnWidthMode": "auto"
-    },
+    public MainForm() : this(CreateProcessor())
     {
-      "id": "selected-json",
-      "component": "Text",
-      "text": { "path": "/selectedRowJson" },
-      "variant": "caption"
     }
-   ]
-  }}
- ]
+
+    public MainForm(MessageProcessor processor)
+    {
+        ArgumentNullException.ThrowIfNull(processor);
+        _processor = processor;
+        _ordersSurface = new A2uiSurface
+        {
+            Name = "OrdersSurface",
+            Dock = WinForms.DockStyle.Fill,
+            Margin = WinForms.Padding.Empty,
+            BackColor = Color.White,
+        };
+        Controls.Add(_ordersSurface);
+        Shown += OnFormShown;
+        FormClosed += OnFormClosed;
+    }
+
+    private void OnFormShown(object? sender, EventArgs e)
+    {
+        RenderSurface();
+    }
+
+    private void RenderSurface()
+    {
+        SuspendLayout();
+        try
+        {
+            DeleteExistingSurface();
+            using JsonDocument document = JsonDocument.Parse(OrdersJson);
+            var messages = A2uiJson.ParseMessages(document.RootElement);
+            _processor.ProcessMessages(messages);
+            var surface =_processor.Model.GetSurface(SurfaceId) ?? throw new InvalidOperationException($"Surface '{SurfaceId}' was not created.");
+            _ordersSurface.Attach(surface);
+        }
+        catch (JsonException exception)
+        {
+            ShowRenderingError("The A2UI JSON is invalid.", exception);
+        }
+        catch (Exception exception)
+        {
+            ShowRenderingError("The A2UI surface could not be rendered.", exception);
+        }
+        finally
+        {
+            ResumeLayout(true);
+        }
+    }
+
+    private void DeleteExistingSurface()
+    {
+        try
+        {
+            _processor.Model.DeleteSurface(SurfaceId);
+        }
+        catch (KeyNotFoundException)
+        {
+            // The surface has not been created.
+        }
+        catch (InvalidOperationException)
+        {
+            // The surface is not currently registered.
+        }
+    }
+
+    private void ShowRenderingError(string message, Exception exception)
+    {
+        System.Diagnostics.Debug.WriteLine(exception);
+
+        WinForms.MessageBox.Show(this, $"{message}{Environment.NewLine}{Environment.NewLine}" + exception.Message, "A2UI Rendering Error", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Error);
+    }
+
+    private void OnFormClosed(object? sender, WinForms.FormClosedEventArgs e)
+    {
+        Shown -= OnFormShown;
+        FormClosed -= OnFormClosed;
+        DeleteExistingSurface();
+    }
 }
-""";
-
-{% endhighlight %}
-
-{% highlight c# tabtitle="App.xaml.cs" hl_lines="5 8 9 10 11" %}
-
-  private readonly IServiceProvider _services;
-  public App(IServiceProvider services)
-  {
-      InitializeComponent();
-      _services = services;
-  }
-
-  protected override Window CreateWindow(IActivationState? activationState)
-  {
-      return new Window(new AppShell(_services.GetRequiredService<MainPage>()));
-  }
 
 {% endhighlight %}
 {% endtabs %}
 
-The page renders a Syncfusion® .NET MAUI `SfDataGrid` populated with sample `Orders` rows (Order ID, Customer, Freight, Order Date, Ship Country). The grid enables single-column sorting, filtering, grouping, single-row selection, alternating rows, and grid lines - all driven from a static A2UI v0.9 JSON message list. No agent is involved.
+Open `Program.cs` and configure the application to launch MainForm. The form creates the A2UI MessageProcessor, hosts the `A2uiSurface`, and renders the surface when the form is displayed.
 
-> In production, replace the embedded JSON with messages streamed from an [A2UI v0.9-compatible agent](https://a2ui.org/specification/v0.9-a2ui/). See [AI Integration](./ai-integration) for the agent round-trip pattern.
+{% tabs %}
+{% highlight c# %}
+
+namespace WinFormsApp3;
+
+internal static class Program
+{
+    [STAThread]
+    private static void Main()
+    {
+        ApplicationConfiguration.Initialize();
+        Application.Run(new MainForm());
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+The page renders a Syncfusion® WinForms `SfDataGrid` populated with sample order data. The interface is driven by an A2UI v0.9 message list. No agent is involved in this example.
+
+> In production, replace the embedded JSON with messages streamed from an [A2UI v0.9-compatible agent](https://a2ui.org/specification/v0.9-a2ui/).
 
 ## See also
 
 - [Overview](./overview)
-- [AI Integration](./ai-integration)
 - [Supported Components](./supported-components)
 - [A2UI v0.9 protocol](https://a2ui.org/specification/v0.9-a2ui/)
