@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Events in Windows Forms Markdown Viewer | Syncfusion®
-description: Learn how to handle hyperlink activation and Markdown source changes in the Syncfusion® Windows Forms Markdown Viewer control.
+description: Learn how to handle hyperlink activation in the Syncfusion® Windows Forms Markdown Viewer control.
 platform: windowsforms
 control: SfMarkdownViewer
 documentation: ug
@@ -9,7 +9,7 @@ documentation: ug
 
 # Events in Windows Forms Markdown Viewer
 
-The [`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html) control provides the [`HyperlinkClicked`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_HyperlinkClicked) and [`SourceChanged`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_SourceChanged) events.
+The [`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html) control provides the [`HyperlinkClicked`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_HyperlinkClicked) event.
 
 ## HyperlinkClicked event
 
@@ -49,7 +49,3 @@ private void MarkdownViewer_HyperlinkClicked(object sender, MarkdownHyperlinkCli
 
 {% endhighlight %}
 {% endtabs %}
-
-## SourceChanged event
-
-The [`SourceChanged`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_SourceChanged) event occurs when the [`Source`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_Source) property changes, before the new content is rendered. For an example, see [Respond to source changes](Loading-Content#respond-to-source-changes).

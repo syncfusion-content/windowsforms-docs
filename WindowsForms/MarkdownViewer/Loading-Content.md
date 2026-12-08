@@ -18,15 +18,15 @@ Assign Markdown text directly to `Source`.
 {% tabs %}
 {% highlight c# %}
 
-markdownViewer.Source = @"# What is the Markdown Viewer?
+markdownViewer.Source = "# What is the Markdown Viewer?
 
-The Windows Forms Markdown Viewer control is used to render and preview Markdown files. It converts Markdown syntax into a clean, readable format and supports elements such as headings, lists, code blocks, tables, and other common Markdown structures.
+                         The Windows Forms Markdown Viewer control is used to render and preview Markdown files. It converts Markdown syntax into a clean, readable format and supports elements such as headings, lists, code blocks, tables, and other common Markdown structures.
 
-# Header 1
-Used for the main title or top-level heading in a Markdown document.
+                         # Header 1
+                         Used for the main title or top-level heading in a Markdown document.
 
-## Header 2
-Used to define major sections within your Markdown content.";
+                         ## Header 2
+                         Used to define major sections within your Markdown content.";
 
 {% endhighlight %}
 {% endtabs %}
@@ -55,26 +55,9 @@ Assign an HTTP or HTTPS URL to `Source` to load remote Markdown content.
 {% tabs %}
 {% highlight c# %}
 
-markdownViewer.Source = "https://raw.githubusercontent.com/SyncfusionExamples/wpf-tabsplitter-example/refs/heads/master/README.md";
+markdownViewer.Source = "https://raw.githubusercontent.com/syncfusion/winforms-demos/master/README.md";
 
 {% endhighlight %}
 {% endtabs %}
 
 Remote content requires network access. The control also loads Mermaid support from a content delivery network when the document contains a Mermaid diagram.
-
-## Respond to source changes
-
-The [`SourceChanged`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_SourceChanged) event occurs after the [`Source`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_Source) value changes and before the new content is rendered.
-
-{% tabs %}
-{% highlight c# %}
-
-markdownViewer.SourceChanged += MarkdownViewer_SourceChanged;
-
-private void MarkdownViewer_SourceChanged(object sender, EventArgs e)
-{
-    statusLabel.Text = "Markdown source changed";
-}
-
-{% endhighlight %}
-{% endtabs %}

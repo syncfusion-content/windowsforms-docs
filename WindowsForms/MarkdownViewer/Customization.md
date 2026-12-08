@@ -40,17 +40,17 @@ Set the properties on the viewer's existing `Style` object to customize its appe
 using System.Drawing;
 using Syncfusion.WinForms.MarkdownViewer;
 
-markdownViewer.Source = @"# What is the Markdown Viewer ?
+markdownViewer.Source = "# What is the Markdown Viewer ?
 
-The Markdown Viewer is a Windows Forms control that renders Markdown content with full formatting support. It supports headings, bold and italic text, lists, tables, images, code blocks, and more.
+                          The Markdown Viewer is a Windows Forms control that renders Markdown content with full formatting support. It supports headings, bold and italic text, lists, tables, images, code blocks, and more.
 
-# Header 1
+                         # Header 1
 
-Used for the Main title or top-level heading in a Markdown document.
+                          Used for the Main title or top-level heading in a Markdown document.
 
-## Header 2
+                         ## Header 2
 
-Used to define major sections within your Markdown content.";
+                          Used to define major sections within your Markdown content.";
 
 markdownViewer.Style.H1Style.ForeColor = Color.MediumPurple;
 markdownViewer.Style.H1Style.Font = new Font("Segoe UI", 50F, FontStyle.Regular, GraphicsUnit.Pixel);

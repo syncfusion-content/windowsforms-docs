@@ -66,14 +66,14 @@ public partial class MainForm : Form
         SfMarkdownViewer markdownViewer = new SfMarkdownViewer
         {
             Dock = DockStyle.Fill,
-            Source = @"# What is the Markdown Viewer?  
-The MarkdownViewer control is used to render and preview Markdown files. It converts markdown syntax into a clean, readable format and supports elements such as headings, lists, code blocks, tables, and other common markdown structures.
+            Source = "# What is the Markdown Viewer?  
+                      The MarkdownViewer control is used to render and preview Markdown files. It converts markdown syntax into a clean, readable format and supports elements such as headings, lists, code blocks, tables, and other common markdown structures.
 
-# Header 1  
-Used for the main title or top-level heading in a Markdown document.
+                      # Header 1  
+                      Used for the main title or top-level heading in a Markdown document.
 
-## Header 2  
-Used to define major sections within your Markdown content."
+                      ## Header 2  
+                      Used to define major sections within your Markdown content."
         };
 
         Controls.Add(markdownViewer);
@@ -82,5 +82,7 @@ Used to define major sections within your Markdown content."
 
 {% endhighlight %}
 {% endtabs %}
+
+![Markdown Viewer](Getting-Started_images/winforms-markdown-viewer-gettingstarted.png)
 
 For details on assigning Markdown strings, files, and URLs, see [Loading Markdown Content](Loading-Content). For a feature overview of Syncfusion Windows Forms controls, see the [Windows Forms UI controls feature tour](https://www.syncfusion.com/winforms-ui-controls).

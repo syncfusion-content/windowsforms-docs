@@ -16,20 +16,20 @@ The [SfMarkdownViewer](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Wi
 
 markdownViewer.Source = @"# Mermaid Flowchart
 
-Mermaid flowcharts let you describe processes and decision trees in plain text. The viewer renders them into clear, interactive diagrams.
+                        Mermaid flowcharts let you describe processes and decision trees in plain text. The viewer renders them into clear, interactive diagrams.
 
----
+                        ---
 
-```mermaid
-flowchart TD
-    A[User Opens App] --> B[MarkdownViewer Loads]
-    B --> C{Contains Mermaid?}
-    C -->|Yes| D[Render Diagram]
-    C -->|No| E[Render Plain Markdown]
-    D --> F[Display Enhanced Output]
-    E --> F
+                        ```mermaid
+                        flowchart TD
+                            A[User Opens App] --> B[MarkdownViewer Loads]
+                            B --> C{Contains Mermaid?}
+                            C -->|Yes| D[Render Diagram]
+                            C -->|No| E[Render Plain Markdown]
+                            D --> F[Display Enhanced Output]
+                            E --> F
 
-```
+                        ```
 ";
 
 {% endhighlight %}
@@ -37,7 +37,7 @@ flowchart TD
 
 **Output:**
 
-![Mermaid flowchart rendered in Windows Forms Markdown Viewer](Mermaid_Gifs/windows-forms-markdownviewer-mermaid.gif)
+![Mermaid flowchart rendered in Windows Forms Markdown Viewer](Mermaid_diagram_images/windows-forms-markdownviewer-mermaid.png)
 
 The control loads Mermaid from `cdn.jsdelivr.net` only when the Markdown contains a Mermaid diagram. Ensure the application can access this host for diagrams to render.
 
