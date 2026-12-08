@@ -101,4 +101,5 @@ No. Skills installation requires no Syncfusion<sup>®</sup> account, API key, or
 ## See also
 
 * [MCP configuration](/windowsforms/dotnet-cli/configure-mcp)
+* [License activation](/windowsforms/dotnet-cli/licensing)
 * [Syncfusion Windows Forms AI coding assistants](https://help.syncfusion.com/windowsforms/ai-powered-development)
