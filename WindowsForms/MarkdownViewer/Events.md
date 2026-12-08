@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Events in Windows Forms Markdown Viewer | Syncfusion®
-description: Learn how to handle hyperlink activation in the Syncfusion® Windows Forms Markdown Viewer control.
+description: Learn how to handle hyperlink clicks, inspect URLs, and control navigation in the Syncfusion® Windows Forms Markdown Viewer control.
 platform: windowsforms
 control: SfMarkdownViewer
 documentation: ug
