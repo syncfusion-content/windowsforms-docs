@@ -25,7 +25,7 @@ This documentation covers the Windows Forms platform.
 
 The following software is required before you install and use the CLI:
 
-* [.NET SDK](https://dotnet.microsoft.com/download). The SDK selected through `PATH` takes precedence, with the running .NET installation as a fallback. The Windows Forms project templates are installed with the .NET SDK for modern .NET projects. For .NET Framework projects (`.NET Framework 4.6.2` and later), Visual Studio MSBuild with the .NET desktop workload is required.
+* [.NET SDK](https://dotnet.microsoft.com/en-us/download). The SDK selected through `PATH` takes precedence, with the running .NET installation as a fallback. The Windows Forms project templates are installed with the .NET SDK for modern .NET projects. For .NET Framework projects (`.NET Framework 4.6.2` and later), Visual Studio MSBuild with the .NET desktop workload is required.
 * An internet connection so package operations can reach [nuget.org](https://www.nuget.org).
 * A Syncfusion<sup>®</sup> account to activate licenses. Sign in is performed through the browser during license activation.
 
@@ -117,7 +117,7 @@ N> The `<platform>` text is a usage placeholder. Use `winforms` for Windows Form
 
 ## See also
 
-* [Syncfusion Windows Forms controls](https://www.syncfusion.com/winforms-controls)
+* [Syncfusion Windows Forms controls](https://www.syncfusion.com/winforms-ui-controls)
 * [Syncfusion Windows Forms help documentation](https://help.syncfusion.com/windowsforms/overview)
 * [System requirements for Windows Forms](https://help.syncfusion.com/windowsforms/system-requirements)
 * [Installing Syncfusion Windows Forms NuGet packages](https://help.syncfusion.com/windowsforms/installation/install-nuget-packages)

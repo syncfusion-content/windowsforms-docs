@@ -1,6 +1,6 @@
 ---
 layout: post
-title: License Activation using Syncfusion .NET CLI for Windows Forms | Syncfusion®
+title: License Activation using Syncfusion® .NET CLI for Windows Forms
 description: Learn here about how to activate and view Syncfusion® licenses for Windows Forms projects using the Syncfusion® .NET CLI (sfdotnet) license commands.
 platform: windowsforms
 control: Syncfusion<sup>®</sup> .NET CLI
