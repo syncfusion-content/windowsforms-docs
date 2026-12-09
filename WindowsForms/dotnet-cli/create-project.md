@@ -21,6 +21,8 @@ from the main menu. The Windows Forms creation flow is:
 
 Select **Windows Forms**.
 
+![Framework selection in the Syncfusion .NET CLI](images/cli-create-new-project.png)
+
 2. **Language:**
 
 Select **C#** or **Visual Basic**. C# is the first option.
@@ -44,6 +46,8 @@ Select the project theme. The supported Windows Forms theme is **Office2019 Colo
 5. **Location and name:**
 
 Enter the parent directory and the project name. The default locations are `%USERPROFILE%\source\repos` on Windows and `~/Projects` on Linux and macOS. The suggested name is `SyncfusionWinFormsApp`, and the first available numeric suffix is used when the destination name collides.
+
+![Configured WinForms options in the Syncfusion .NET CLI](images/cli-configured-winforms-options.png)
 
 6. **Setup:**
 
@@ -101,6 +105,8 @@ To create a VB project that targets .NET Framework 4.8 with the Office2019 Color
 sfdotnet new winforms --name MyAppVB --language VB --target-framework net48 --theme Office2019Colorful --control datagrid --post-action build
 {% endhighlight %}
 {% endtabs %}
+
+![Sample generated in the Syncfusion .NET CLI](images/cli-generated-sample.png)
 
 ## Creation options
 
