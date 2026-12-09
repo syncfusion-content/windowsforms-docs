@@ -125,7 +125,7 @@ sfdotnet new winforms --name MyAppVB --language VB --target-framework net48 --th
 | `--no-restore` | Skip `dotnet restore` after the action |
 | `--no-build` | Skip `dotnet build` after the action |
 | `--no-interactive` | Disable interactive prompts |
-| `--interactive` | Allow interactive prompts (default when stdin is a terminal) |
+| `--interactive` | Allow interactive prompts |
 | `--json` | Emit a JSON document instead of table output |
 | `--verbose` | Print detailed diagnostic output |
 
