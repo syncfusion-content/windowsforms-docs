@@ -12,61 +12,66 @@ keywords: windows forms markdown viewer, syncfusion markdown viewer, sfmarkdownv
 
 This section explains how to add the Windows Forms Markdown Viewer ([`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html)) control to a Windows Forms application and display Markdown content.
 
-## Create a Windows Forms project
+## Assembly Deployment
 
-In Visual Studio, create a Windows Forms App project and select a target framework supported by your application.
-
-## Install the Markdown Viewer NuGet package
-
-1. In **Solution Explorer**, right-click the project and choose **Manage NuGet Packages**
-2. Search for `Syncfusion.SfMarkdownViewer.WinForms` and install the package
-3. Restore the project packages
+Refer to the [control dependencies](https://help.syncfusion.com/windowsforms/control-dependencies#sfmarkdownviewer) section to get the list of assemblies or the [NuGet package](https://help.syncfusion.com/windowsforms/installation/install-nuget-packages) that needs to be added as a reference to use the SfMarkdownViewer control in an application.
 
 The control uses the Microsoft Edge WebView2 Runtime to render content.
 
-## Assembly deployment
+## Creating Application with Windows Forms Markdown Viewer
 
-The Markdown Viewer package references the following Syncfusion assemblies:
+In this walkthrough, users will create a Windows Forms application that contains the Markdown Viewer control.
 
-* `Syncfusion.SfMarkdownViewer.WinForms`
-* `Syncfusion.Markdown`
-* `Syncfusion.Shared.Base`
+### Creating the Project
 
-For package and assembly requirements, see [Control Dependencies](https://help.syncfusion.com/windowsforms/control-dependencies#sfmarkdownviewer).
+Create a new Windows Forms project in Visual Studio and select a target framework supported by your application.
 
-## Add the control through the designer
+### Adding Control via Designer
 
-Add the `SfMarkdownViewer` to a form through the Visual Studio designer as follows:
-
-1. Make sure the `Syncfusion.SfMarkdownViewer.WinForms` NuGet package is installed in the project
-2. Open the form in the Visual Studio designer
-3. Drag `SfMarkdownViewer` from the **Toolbox** onto the form
-4. Set its `Dock` property to `Fill` to use the available form area
-
-If `SfMarkdownViewer` is not listed in the **Toolbox**, rebuild the project after installing the package.
+Windows Forms Markdown Viewer (SfMarkdownViewer) control can be added to the application by dragging it from the **Toolbox** and dropping it in the designer. The required assembly references will be added automatically.
 
 ![SfMarkdownViewer in the Visual Studio Toolbox](Getting-Started_images/windows-forms-markdownviewer-toolbox.png)
 
-## Add the control through the designer using an installed build
+#### Resolve the missing WebView2 assembly exception
 
-You can also add `SfMarkdownViewer` from the Syncfusion Windows Forms build installed on your computer. The installer configures the Visual Studio Toolbox for Windows Forms .NET Framework projects.
-
-1. Install the Syncfusion Essential Studio Windows Forms build. During setup, select **Configure Syncfusion controls in Visual Studio** and **Register Syncfusion assemblies in GAC**. For installation steps, see [Install the Windows Forms offline installer](https://help.syncfusion.com/windowsforms/installation/offline-installer/how-to-install).
-2. Create or open a Windows Forms **.NET Framework** project in Visual Studio.
-3. Open the form in the designer, find `SfMarkdownViewer` in the Syncfusion section of the **Toolbox**, and drag it onto the form.
-4. Build the project to verify the control and its references.
-
-### Resolve the missing WebView2 assembly exception
-
-When you drag `SfMarkdownViewer` from the **Toolbox** using the installed build, Visual Studio may display an exception stating that it cannot load `Microsoft.Web.WebView2.WinForms`. Install the [Microsoft.Web.WebView2 NuGet package](https://www.nuget.org/packages/Microsoft.Web.WebView2) in the project, rebuild the project, and try adding the control again.
+When adding `SfMarkdownViewer` from the **Toolbox** using the installed Syncfusion Windows Forms build, Visual Studio may display an exception stating that it cannot load `Microsoft.Web.WebView2.WinForms`. Install the [Microsoft.Web.WebView2 NuGet package](https://www.nuget.org/packages/Microsoft.Web.WebView2) in the project, rebuild the project, and try adding the control again.
 
 ![Missing WebView2 assembly exception when adding SfMarkdownViewer](Getting-Started_images/winforms-markdown-viewer-toolbox-exception.png)
 
-If the control is not available in the Toolbox, use the [Toolbox Configuration utility](https://help.syncfusion.com/windowsforms/visual-studio-integration/toolbox-configuration) to configure the installed build for your Visual Studio version.
+### Adding Control in Code
 
-## Add the control through code
+To add the control manually, do the following steps:
 
-Import the `Syncfusion.WinForms.MarkdownViewer` namespace. Create the control, assign Markdown to its `Source` property, and add it to the form's `Controls` collection.
+1. Add the required [assembly references](https://help.syncfusion.com/windowsforms/control-dependencies#sfmarkdownviewer) or install the [NuGet package](https://help.syncfusion.com/windowsforms/installation/install-nuget-packages) in the project.
+2. Create an instance of the `SfMarkdownViewer` control and add it to the form.
+
+{% tabs %}
+{% highlight c# %}
+
+using System.Windows.Forms;
+using Syncfusion.WinForms.MarkdownViewer;
+
+public partial class MainForm : Form
+{
+    public MainForm()
+    {
+        InitializeComponent();
+
+        SfMarkdownViewer markdownViewer = new SfMarkdownViewer
+        {
+            Dock = DockStyle.Fill
+        };
+
+        Controls.Add(markdownViewer);
+    }
+}
+
+{% endhighlight %}
+{% endtabs %}
+
+### Load Markdown Content
+
+Set the `Source` property to display content in the Markdown Viewer. It accepts Markdown text, a local file path, a file URI, or an HTTP/HTTPS URL. The following example sets `Source` to a Markdown string:
 
 {% tabs %}
 {% highlight c# %}
