@@ -2748,7 +2748,7 @@ Microsoft.Web.WebView2
 </tr>
 </table>
 
-The Microsoft Edge WebView2 Runtime must be installed on target computers.
+**Note:** Install the **Microsoft.Web.WebView2** NuGet package in your application to ensure that all required WebView2 runtime dependencies are included automatically.
 
 ## SfNumericTextBox
 
