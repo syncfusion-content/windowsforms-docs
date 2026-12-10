@@ -47,6 +47,23 @@ If `SfMarkdownViewer` is not listed in the **Toolbox**, rebuild the project afte
 
 ![SfMarkdownViewer in the Visual Studio Toolbox](Getting-Started_images/windows-forms-markdownviewer-toolbox.png)
 
+## Add the control through the designer using an installed build
+
+You can also add `SfMarkdownViewer` from the Syncfusion Windows Forms build installed on your computer. The installer configures the Visual Studio Toolbox for Windows Forms .NET Framework projects.
+
+1. Install the Syncfusion Essential Studio Windows Forms build. During setup, select **Configure Syncfusion controls in Visual Studio** and **Register Syncfusion assemblies in GAC**. For installation steps, see [Install the Windows Forms offline installer](https://help.syncfusion.com/windowsforms/installation/offline-installer/how-to-install).
+2. Create or open a Windows Forms **.NET Framework** project in Visual Studio.
+3. Open the form in the designer, find `SfMarkdownViewer` in the Syncfusion section of the **Toolbox**, and drag it onto the form.
+4. Build the project to verify the control and its references.
+
+### Resolve the missing WebView2 assembly exception
+
+When you drag `SfMarkdownViewer` from the **Toolbox** using the installed build, Visual Studio may display an exception stating that it cannot load `Microsoft.Web.WebView2.WinForms`. Install the [Microsoft.Web.WebView2 NuGet package](https://www.nuget.org/packages/Microsoft.Web.WebView2) in the project, rebuild the project, and try adding the control again.
+
+![Missing WebView2 assembly exception when adding SfMarkdownViewer](Getting-Started_images/winforms-markdown-viewer-toolbox-exception.png)
+
+If the control is not available in the Toolbox, use the [Toolbox Configuration utility](https://help.syncfusion.com/windowsforms/visual-studio-integration/toolbox-configuration) to configure the installed build for your Visual Studio version.
+
 ## Add the control through code
 
 Import the `Syncfusion.WinForms.MarkdownViewer` namespace. Create the control, assign Markdown to its `Source` property, and add it to the form's `Controls` collection.

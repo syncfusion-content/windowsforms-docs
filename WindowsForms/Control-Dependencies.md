@@ -2739,9 +2739,7 @@ Refer to [themes section](#themes) for theming assembly references to apply them
 <td>
 Syncfusion.SfMarkdownViewer.WinForms<br/>
 Syncfusion.Markdown<br/>
-Syncfusion.Shared.Base<br/>
-Microsoft.Web.WebView2.Core<br/>
-Microsoft.Web.WebView2.WinForms
+Syncfusion.Shared.Base
 </td>
 <td>
 Syncfusion.SfMarkdownViewer.WinForms<br/>
