@@ -21,6 +21,8 @@ from the main menu. The Windows Forms creation flow is:
 
 Select **Windows Forms**.
 
+![Framework selection in the Syncfusion .NET CLI](images/cli-create-new-project.png)
+
 2. **Language:**
 
 Select **C#** or **Visual Basic**. C# is the first option.
@@ -30,6 +32,7 @@ Select **C#** or **Visual Basic**. C# is the first option.
 Select the target framework.
 
     * .NET 10 (`net10.0`), the default
+    * .NET 11 (`net11.0`)
     * .NET 9 (`net9.0`)
     * .NET 8 (`net8.0`)
     * .NET Framework 4.8 (`net48`)
@@ -43,6 +46,8 @@ Select the project theme. The supported Windows Forms theme is **Office2019 Colo
 5. **Location and name:**
 
 Enter the parent directory and the project name. The default locations are `%USERPROFILE%\source\repos` on Windows and `~/Projects` on Linux and macOS. The suggested name is `SyncfusionWinFormsApp`, and the first available numeric suffix is used when the destination name collides.
+
+![Configured WinForms options in the Syncfusion .NET CLI](images/cli-configured-winforms-options.png)
 
 6. **Setup:**
 
@@ -101,6 +106,8 @@ sfdotnet new winforms --name MyAppVB --language VB --target-framework net48 --th
 {% endhighlight %}
 {% endtabs %}
 
+![Sample generated in the Syncfusion .NET CLI](images/cli-generated-sample.png)
+
 ## Creation options
 
 | Option | Description |
@@ -118,7 +125,7 @@ sfdotnet new winforms --name MyAppVB --language VB --target-framework net48 --th
 | `--no-restore` | Skip `dotnet restore` after the action |
 | `--no-build` | Skip `dotnet build` after the action |
 | `--no-interactive` | Disable interactive prompts |
-| `--interactive` | Allow interactive prompts (default when stdin is a terminal) |
+| `--interactive` | Allow interactive prompts |
 | `--json` | Emit a JSON document instead of table output |
 | `--verbose` | Print detailed diagnostic output |
 
@@ -132,7 +139,7 @@ C# and VB.
 
 **Which target frameworks are supported?**
 
-.NET Framework 4.6.2 (`net462`), 4.7 (`net47`), 4.8 (`net48`), and .NET 8 (`net8.0`), .NET 9 (`net9.0`), .NET 10 (`net10.0`). Unsupported selections fail validation rather than changing the request.
+.NET Framework 4.6.2 (`net462`), 4.7 (`net47`), 4.8 (`net48`), and .NET 8 (`net8.0`), .NET 9 (`net9.0`), .NET 10 (`net10.0`), .NET 11 (`net11.0`). Unsupported selections fail validation rather than changing the request.
 
 **Which theme is supported?**
 
@@ -141,4 +148,5 @@ Office2019 Colorful.
 ## See also
 
 * [Manage packages in an existing project](/windowsforms/dotnet-cli/manage-packages)
+* [License activation](/windowsforms/dotnet-cli/licensing)
 * [Installing Syncfusion Windows Forms NuGet packages](https://help.syncfusion.com/windowsforms/installation/install-nuget-packages)

@@ -172,3 +172,4 @@ No. Setup writes the client configuration and installs the required tool, but do
 ## See also
 
 * [AI skills installation](/windowsforms/dotnet-cli/install-skills)
+* [License activation](/windowsforms/dotnet-cli/licensing)
