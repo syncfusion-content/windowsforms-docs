@@ -11,14 +11,14 @@ documentation: ug
 
 The Windows Forms [SfAIAssistView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html) control can show a conversation history pane next to the chat area. The pane lists saved conversations, lets users open, rename, pin, delete and group them, and starts new chats. Your application supplies the conversations and the AI replies, and the control displays them.
 
-The feature is off by default. Existing applications behave as before until you set `ShowNavigationView` to `true`.
+The feature is off by default. Existing applications behave as before until you set [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView) to `true`.
 
 ![Windows Forms AI AssistView control Conversation History](aiassistview_images/windowsforms_aiassistview_conversation_history.webp)
 
 ## Prerequisites
 
 - **Required package:** [Syncfusion.SfAIAssistView.WinForms](https://www.nuget.org/packages/Syncfusion.SfAIAssistView.WinForms) NuGet package. See [Getting Started](https://help.syncfusion.com/windowsforms/ai-assistview/getting-started) for installation details.
-- A control build that contains the conversation history members, such as `ShowNavigationView`, `MessagesChanged`, `NavigationHeaderIcon` and `PromptRequestEventArgs.Messages`. Older builds do not have them.
+- A control build that contains the conversation history members, such as [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView), [MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged), [NavigationHeaderIcon](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationHeaderIcon) and [PromptRequestEventArgs.Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_Messages). Older builds do not have them.
 - `SfAIAssistView` has been created and added to your form.
 - The following `using` directives are included in your file:
 
@@ -46,7 +46,7 @@ N> The names `ai`, `store` and `settings` in the examples are placeholders for y
 - **Groups**: Organize conversations into single-level groups.
 - **New chat**: Start a chat from the empty view. The control creates the conversation when the first message is added.
 - **Resizable pane**: Drag, collapse or expand the pane, and set its width, header text and icon.
-- **One event for all changes**: `ConversationActionInvoked` reports every conversation and group change, and `Deleting` can be canceled.
+- **One event for all changes**: [ConversationActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationActionInvoked) reports every conversation and group change, and `Deleting` can be canceled.
 
 ## 1.Quick start
 
@@ -134,27 +134,27 @@ public partial class MainForm : Form
 
 Notes on the example:
 
-- `ShowNavigationView` can be set before or after the conversations are added.
+- [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView) can be set before or after the conversations are added.
 - The control creates a conversation when the first message of a new chat is added. Its title is the first user prompt, shortened to 60 characters at a word boundary. A title that you set yourself is never overwritten.
 
 ## 2.Concepts
 
 | Term | Meaning |
 | --- | --- |
-| Conversation | An `AssistConversationItem` with `Id`, `Title`, `DateTime`, `IsPinned`, `GroupId` and its own `AssistItems` list. |
-| Messages | `assist.Messages` is the list on screen. It is the open conversation's own `AssistItems` list, not a copy. |
-| Group | An `AssistConversationGroup` that holds conversations. Groups have one level and do not nest. |
-| Empty view | What the chat shows when no conversation is open (`SelectedConversation` is `null`). |
+| Conversation | An [AssistConversationItem](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html) with [Id](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_Id), [Title](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_Title), [DateTime](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_DateTime), [IsPinned](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_IsPinned), [GroupId](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_GroupId) and its own [AssistItems](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_AssistItems) list. |
+| Messages | [assist.Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) is the list on screen. It is the open conversation's own `AssistItems` list, not a copy. |
+| Group | An [AssistConversationGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationGroup.html) that holds conversations. Groups have one level and do not nest. |
+| Empty view | What the chat shows when no conversation is open ([SelectedConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_SelectedConversation) is `null`). |
 | Pane states | Expanded (wider than 180 px), Compact (49 to 180 px) and Collapsed (48 px). |
 
 ### One message list per conversation
 
-Each conversation owns its message list. Opening a conversation points `assist.Messages` at that list. Nothing is copied or added again, so the control raises no per-message change notification when the user switches conversations.
+Each conversation owns its message list. Opening a conversation points [assist.Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) at that list. Nothing is copied or added again, so the control raises no per-message change notification when the user switches conversations.
 
 This has the following effects on your code:
 
 - `assist.Messages` changes whenever the user opens another conversation or starts a new chat. Read it when you need it. Do not keep it in a field.
-- A `CollectionChanged` handler on a list that you created earlier fires only while that list is on screen. Use `assist.MessagesChanged` to follow whichever list is open. See [Event reference](#12-event-reference).
+- A `CollectionChanged` handler on a list that you created earlier fires only while that list is on screen. Use [assist.MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged) to follow whichever list is open. See [Event reference](#12-event-reference).
 - A new chat reuses the list that you first assigned to `Messages`, as long as no conversation owns it yet. After that, the control creates a new list. If `Messages` is not an `ObservableCollection<object>`, the control copies it and keeps the copy in step.
 
 ### Navigation Drawer Animation
@@ -171,7 +171,7 @@ assist.NavigationDrawerAnimationMode = NavigationDrawerAnimationMode.Immediate;
 
 {% endtabs %}
 
-The pane stays off until you set `ShowNavigationView` to `true`.
+The pane stays off until you set [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView) to `true`. The [NavigationDrawerAnimationMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationDrawerAnimationMode) property takes a value of the [NavigationDrawerAnimationMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.NavigationDrawerAnimationMode.html) enum.
 
 ## 3. Conversations and messages
 
@@ -195,15 +195,15 @@ AssistConversationItem saved = assist.SaveCurrentConversation("Optional title");
 
 {% endtabs %}
 
-- `LoadConversation` throws `ArgumentNullException` for `null`. It adds the conversation to `Conversations` if it is missing. Setting `SelectedConversation` to `null` shows the empty view.
-- `NewChat()` does not create an empty conversation. The control creates one when the first message is added.
+- [LoadConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_LoadConversation_Syncfusion_WinForms_AIAssistView_AssistConversationItem_) throws `ArgumentNullException` for `null`. It adds the conversation to [Conversations](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Conversations) if it is missing. Setting [SelectedConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_SelectedConversation) to `null` shows the empty view.
+- [NewChat()](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NewChat) does not create an empty conversation. The control creates one when the first message is added.
 - Add or remove items in `assist.Conversations` at any time. The pane follows the changes.
 - Assign `assist.Conversations = new ObservableCollection<AssistConversationItem>(...)` to replace the whole collection.
 - Pinned conversations are listed first, then the rest by `DateTime`, newest first. A conversation moves to the top of its section when a message is added.
 
 ### Cancel or confirm a delete
 
-All conversation and group changes raise one event, `ConversationActionInvoked`. Check `e.Action` to see what happened. For `Deleting`, set `e.Cancel` to `true` to stop the delete.
+All conversation and group changes raise one event, [ConversationActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationActionInvoked). Check [e.Action](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionInvokedEventArgs.html#Syncfusion_WinForms_AIAssistView_ConversationActionInvokedEventArgs_Action) to see what happened. For [Deleting](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionType.html#Syncfusion_WinForms_AIAssistView_ConversationActionType_Deleting), set `e.Cancel` to `true` to stop the delete.
 
 {% tabs %}
 
@@ -230,6 +230,8 @@ assist.ConversationActionInvoked += (s, e) =>
 Deleting the open conversation clears the chat and shows the empty view. `SelectedConversation` becomes `null`.
 
 ### Hide actions
+
+Use [AllowConversationRename](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_AllowConversationRename), [AllowConversationDelete](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_AllowConversationDelete) and [AllowConversationPin](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_AllowConversationPin) to hide actions in the pane.
 
 {% tabs %}
 
@@ -265,7 +267,7 @@ assist.MessagesChanged += (s, e) =>
 
 {% endtabs %}
 
-The control raises `Selected` after the messages are shown. It does so for a click, for `LoadConversation`, and when the control creates a conversation from the first message of a new chat.
+The control raises [Selected](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionType.html#Syncfusion_WinForms_AIAssistView_ConversationActionType_Selected) after the messages are shown. It does so for a click, for `LoadConversation`, and when the control creates a conversation from the first message of a new chat.
 
 ### Placeholder hint for every chat
 
@@ -277,13 +279,15 @@ assist.Placeholder = "Ask me anything...";    // gray hint in the empty input bo
 
 {% endtabs %}
 
-`Placeholder` is a hint in the input box, not a message. To show a starter message in every chat, add a `TextMessage` as the first item of each conversation's `AssistItems`.
+[Placeholder](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Placeholder) is a hint in the input box, not a message. To show a starter message in every chat, add a [TextMessage](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.TextMessage.html) as the first item of each conversation's `AssistItems`.
 
 ## 4. Replying from your AI service
 
 There are two ways to answer a prompt. Use one of them, not both, or every prompt is answered twice.
 
 ### A. PromptRequest (recommended)
+
+The [PromptRequest](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_PromptRequest) event passes a [PromptRequestEventArgs](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html).
 
 {% tabs %}
 
@@ -301,15 +305,15 @@ assist.PromptRequest += async (s, e) =>
 
 {% endtabs %}
 
-- `e.Message` is one `TextMessage`. `e.Messages` (with an "s") is the list. Mixing them up gives the error "cannot convert TextMessage to IList".
+- [e.Message](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_Message) is one `TextMessage`. [e.Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_Messages) (with an "s") is the list. Mixing them up gives the error "cannot convert TextMessage to IList".
 - Capture `list` before the `await`. A slow reply then lands in the conversation that asked, even if the user opened another conversation in the meantime.
-- `e.Conversation` is the conversation that the prompt belongs to, or `null` for the first prompt of a new chat.
-- With `e.Handled` set to `false`, the control adds the user message for you, and you add only the reply.
+- [e.Conversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_Conversation) is the conversation that the prompt belongs to, or `null` for the first prompt of a new chat.
+- With [e.Handled](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_Handled) set to `false`, the control adds the user message for you, and you add only the reply.
 - Subscribe once. A handler subscribed inside a method that runs on every conversation switch runs several times per prompt. Use a named method and `-=` before `+=` if you cannot avoid that.
 
 ### B. MessagesChanged
 
-Use this if your existing code reacts to `CollectionChanged` of your own list. `MessagesChanged` has the same signature, so the same handler works, but it follows whichever list is open.
+Use this if your existing code reacts to `CollectionChanged` of your own list. [MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged) has the same signature, so the same handler works, but it follows whichever list is open.
 
 {% tabs %}
 
@@ -332,7 +336,7 @@ assist.MessagesChanged += async (s, e) =>
 
 ## 5. Groups
 
-Groups organize conversations in the pane. Create them from code or let users create them from the conversation menu.
+Groups organize conversations in the pane. Create them from code or let users create them from the conversation menu. A group is an [AssistConversationGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationGroup.html), and the control keeps them in [ConversationGroups](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationGroups).
 
 {% tabs %}
 
@@ -351,7 +355,9 @@ item.GroupId = archive.Id;
 
 {% endtabs %}
 
-Use `ConversationActionInvoked` to save group changes:
+The group methods are [CreateConversationGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_CreateConversationGroup_System_String_), [MoveConversationToGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MoveConversationToGroup_Syncfusion_WinForms_AIAssistView_AssistConversationItem_Syncfusion_WinForms_AIAssistView_AssistConversationGroup_), [RenameConversationGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_RenameConversationGroup_Syncfusion_WinForms_AIAssistView_AssistConversationGroup_System_String_), [MoveConversationOutOfGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MoveConversationOutOfGroup_Syncfusion_WinForms_AIAssistView_AssistConversationItem_) and [DeleteConversationGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_DeleteConversationGroup_Syncfusion_WinForms_AIAssistView_AssistConversationGroup_).
+
+Use [ConversationActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationActionInvoked) to save group changes:
 
 {% tabs %}
 
@@ -371,9 +377,9 @@ assist.ConversationActionInvoked += (s, e) =>
 {% endtabs %}
 
 - Users can create groups from the conversation menu (Move to group, then Create new group), rename a group in place, change its order with Move up and Move down, and expand or collapse it.
-- Groups are listed before the ungrouped "Chats" section, ordered by `DisplayOrder`. A group header shows the number of conversations in the group.
-- `IsExpanded` on the group is its expanded state. Save and restore it with the group.
-- A conversation whose `GroupId` names a group that does not exist is shown as ungrouped.
+- Groups are listed before the ungrouped "Chats" section, ordered by [DisplayOrder](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationGroup.html#Syncfusion_WinForms_AIAssistView_AssistConversationGroup_DisplayOrder). A group header shows the number of conversations in the group.
+- [IsExpanded](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationGroup.html#Syncfusion_WinForms_AIAssistView_AssistConversationGroup_IsExpanded) on the group is its expanded state. Save and restore it with the group.
+- A conversation whose [GroupId](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_GroupId) names a group that does not exist is shown as ungrouped.
 
 ## 6. Navigation pane
 
@@ -393,6 +399,8 @@ assist.IsNavigationPaneCollapsed = true;           // collapse; false expands
 {% endhighlight %}
 
 {% endtabs %}
+
+The pane is configured with [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView), [NavigationPaneWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneWidth), [IsNavigationPaneCollapsed](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_IsNavigationPaneCollapsed), [NavigationPaneSplitterWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneSplitterWidth), [NavigationPaneAnimationDuration](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneAnimationDuration), [ReadingTrackMaxWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ReadingTrackMaxWidth), [ConversationHeaderText](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationHeaderText) and [NavigationHeaderIcon](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationHeaderIcon).
 
 ### Pane states
 
@@ -417,7 +425,7 @@ settings.PaneCollapsed = assist.IsNavigationPaneCollapsed;
 
 ## 7. Saving and restoring state
 
-The control does not save its own state. Keep the pane settings and the open conversation in your application, using public properties.
+The control does not save its own state. Keep the pane settings and the open conversation in your application, using public properties such as [NavigationPaneWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneWidth), [IsNavigationPaneCollapsed](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_IsNavigationPaneCollapsed) and [SelectedConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_SelectedConversation).
 
 {% tabs %}
 
@@ -437,131 +445,6 @@ if (open != null)
 
 {% endtabs %}
 
-- Setting `SelectedConversation` or calling `LoadConversation` raises `ConversationActionInvoked` with `Selected`.
+- Setting `SelectedConversation` or calling [LoadConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_LoadConversation_Syncfusion_WinForms_AIAssistView_AssistConversationItem_) raises `ConversationActionInvoked` with `Selected`.
 - If the saved conversation id no longer exists, `FirstOrDefault` returns `null` and nothing is opened.
 - Group `IsExpanded` and conversation `GroupId` are part of your own data. Save them with your conversations.
-
-
-## 8. Public API reference
-
-All members are on `SfAIAssistView` unless stated otherwise. A value outside a documented range throws `ArgumentOutOfRangeException`.
-
-### Properties
-
-| Property | Type | Default | Description |
-| --- | --- | --- | --- |
-| `ShowNavigationView` | `bool` | `false` | Turns on the pane and history capture. When `false`, nothing changes for existing applications. |
-| `Conversations` | `ObservableCollection<AssistConversationItem>` | Empty | The conversations. Changes appear in the pane. Setting `null` creates an empty collection. |
-| `ConversationGroups` | `ObservableCollection<AssistConversationGroup>` | Empty | The groups. Groups have one level. |
-| `SelectedConversation` | `AssistConversationItem` | `null` | The open conversation. Setting it opens it. `null` shows the empty view. |
-| `ConversationHeaderText` | `string` | Empty | Title in the pane header. Empty hides the header strip. |
-| `NavigationHeaderIcon` | `Image` | `null` | Icon at the start of the header. `null` draws the default sparkle. You own and dispose the image. |
-| `NavigationDrawerAnimationMode` | `NavigationDrawerAnimationMode` | `Animated` | `Immediate` opens and closes the pane without animation. |
-| `NavigationPaneWidth` | `int` | `260` | Width of the expanded pane, 48 to 500 in 96-DPI pixels. |
-| `IsNavigationPaneCollapsed` | `bool` | `false` | Collapses the pane to its 48 px rail. |
-| `NavigationPaneSplitterWidth` | `int` | `6` | Splitter width, 1 to 24. |
-| `NavigationPaneAnimationDuration` | `int` | `200` | Animation time in milliseconds. `0` disables the animation. Must not be negative. |
-| `ReadingTrackMaxWidth` | `int` | `900` | Widest size of the centered column while the pane is on, 320 to 4000. |
-| `AllowConversationRename` | `bool` | `true` | Shows Rename and enables F2. |
-| `AllowConversationDelete` | `bool` | `true` | Shows Delete and enables the Delete key. |
-| `AllowConversationPin` | `bool` | `true` | Shows Pin and Unpin. |
-
-
-### Methods
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| `NewChat()` | `void` | Clears the chat and the selection, and shows the empty view. |
-| `LoadConversation(AssistConversationItem conversation)` | `void` | Opens a conversation and loads its messages. Throws `ArgumentNullException` for `null`. Adds the conversation to `Conversations` if it is missing. |
-| `SaveCurrentConversation(string overrideTitle = null)` | `AssistConversationItem` | Creates or updates a conversation from the messages on screen and makes it the open one. Without a title, the title comes from the first prompt. |
-| `PinConversation(AssistConversationItem conversation, bool pin)` | `void` | Pins or unpins a conversation and sorts the list. Raises `ConversationActionInvoked` with `PinChanged`. Throws `ArgumentNullException` for `null`. |
-| `DeleteConversation(AssistConversationItem conversation)` | `bool` | Raises `ConversationActionInvoked` with `Deleting`, which a handler can cancel. Returns `false` when canceled. |
-| `RefreshConversationHistory()` | `void` | Rebuilds the pane list. Needed only after changes that raise no change notification. |
-| `CreateConversationGroup(string groupName)` | `AssistConversationGroup` | Creates a group. Throws `ArgumentNullException` for an empty name. |
-| `RenameConversationGroup(AssistConversationGroup group, string newName)` | `void` | Renames a group. Raises `ConversationActionInvoked` with `GroupRenamed`. |
-| `DeleteConversationGroup(AssistConversationGroup group)` | `void` | Deletes a group. Its conversations become ungrouped. Raises `ConversationActionInvoked` with `GroupDeleted`. |
-| `MoveConversationToGroup(AssistConversationItem conversation, AssistConversationGroup group)` | `void` | Moves a conversation into a group. Raises `ConversationActionInvoked` with `MovedToGroup`. |
-| `MoveConversationOutOfGroup(AssistConversationItem conversation)` | `void` | Removes a conversation from its group. |
-
-### Models
-
-**`AssistConversationItem`** (implements `INotifyPropertyChanged` and `IComparable<AssistConversationItem>`)
-
-| Member | Type | Default | Description |
-| --- | --- | --- | --- |
-| `Id` | `string` | New GUID | Unique id. Set your own stable id when you persist conversations. |
-| `Title` | `string` | Empty | Display title. Setting it stops the automatic title for this conversation. |
-| `DateTime` | `DateTime` | `DateTime.Now` | Time of the last activity. Updated when a message is added. Used for sorting and for the Today and Yesterday sections. |
-| `IsPinned` | `bool` | `false` | Pinned conversations are listed first. |
-| `GroupId` | `string` | `null` | Id of the group, or `null` when the conversation is ungrouped. |
-| `AssistItems` | `ObservableCollection<object>` | None | The conversation's own messages. You can set it. Setting `null` creates an empty list. |
-
-**`AssistConversationGroup`** (implements `INotifyPropertyChanged` and `IComparable<AssistConversationGroup>`)
-
-| Member | Type | Default | Description |
-| --- | --- | --- | --- |
-| `Id` | `string` | New GUID | Unique id of the group. |
-| `Name` | `string` | Empty | Display name. |
-| `DisplayOrder` | `int` | `0` | Position of the group. A lower value is listed first. |
-| `IsExpanded` | `bool` | `true` | Whether the group is expanded. |
-| `Children` | `ObservableCollection<AssistConversationItem>` | None | The conversations in the group. The control maintains it. |
-
-**`PromptRequestEventArgs`** members used with this feature
-
-| Member | Type | Description |
-| --- | --- | --- |
-| `Message` | `TextMessage` | The prompt that the user sent. |
-| `Messages` | `IList` | The message list on screen now. Add replies to this list. |
-| `Conversation` | `AssistConversationItem` | The conversation that the prompt belongs to, or `null` for a new chat. |
-| `Handled` | `bool` | When `true`, you add the user message yourself. |
-
-### Enums
-
-| Enum | Values |
-| --- | --- |
-| `ConversationActionType` | `Selected`, `Deleting`, `Deleted`, `Renamed`, `PinChanged`, `MovedToGroup`, `GroupCreated`, `GroupDeleted`, `GroupRenamed` |
-| `ConversationDeletionSource` | `ContextMenu`, `Keyboard`, `ItemButton`, `Programmatic` |
-| `NavigationDrawerAnimationMode` | `Animated`, `Immediate` |
-
-## 9. Event reference
-
-| Event | Arguments | When it is raised |
-| --- | --- | --- |
-| `PromptRequest` | `PromptRequestEventArgs`: `Message`, `Handled`, `Messages`, `Conversation` | The user sends a prompt. |
-| `MessagesChanged` | `NotifyCollectionChangedEventArgs` | A message is added, removed or replaced in the list on screen. Not raised when a conversation is only opened. |
-| `ConversationActionInvoked` | `ConversationActionInvokedEventArgs`: `Action`, `Conversation`, `Group`, `OldGroup`, `OldValue`, `NewValue`, `Source`, `Cancel` | Any conversation or group change. See the following table. |
-
-`ConversationActionInvoked` fills only the arguments that apply to the action:
-
-| `Action` | Arguments set | Notes |
-| --- | --- | --- |
-| `Selected` | `Conversation` | Raised after the messages are shown. |
-| `Deleting` | `Conversation`, `Source` | Set `Cancel` to `true` to stop the delete. |
-| `Deleted` | `Conversation`, `Source` | Raised after the delete. |
-| `Renamed` | `Conversation`, `OldValue`, `NewValue` | The old and new title. |
-| `PinChanged` | `Conversation` | Read `Conversation.IsPinned`. |
-| `MovedToGroup` | `Conversation`, `Group`, `OldGroup` | `Group` is the target group. |
-| `GroupCreated` | `Group`, `NewValue` | `NewValue` is the group name. |
-| `GroupRenamed` | `Group`, `OldValue`, `NewValue` | The old and new group name. |
-| `GroupDeleted` | `Group` | Its conversations become ungrouped. |
-
-The following examples show two common patterns:
-
-{% tabs %}
-
-{% highlight c# %}
-// Find out which list a message went into, and react only to the user's messages:
-assist.MessagesChanged += (s, e) =>
-{
-    if (e.Action == NotifyCollectionChangedAction.Add && e.NewItems[0] is TextMessage m && m.Author == assist.User)
-        statusLabel.Text = "Message sent in: " + assist.SelectedConversation?.Title;
-};
-
-// Find out which conversation the user opened:
-assist.ConversationActionInvoked += (s, e) =>
-{
-    if (e.Action == ConversationActionType.Selected) analytics.Track("open", e.Conversation.Id);
-};
-{% endhighlight %}
-
-{% endtabs %}
