@@ -59,5 +59,3 @@ markdownViewer.Source = "https://raw.githubusercontent.com/syncfusion/winforms-d
 
 {% endhighlight %}
 {% endtabs %}
-
-Remote content requires network access. The control also loads Mermaid support from a content delivery network when the document contains a Mermaid diagram.
