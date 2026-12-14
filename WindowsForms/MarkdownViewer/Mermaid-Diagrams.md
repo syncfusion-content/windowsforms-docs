@@ -39,6 +39,4 @@ markdownViewer.Source = @"# Mermaid Flowchart
 
 ![Mermaid flowchart rendered in Windows Forms Markdown Viewer](Mermaid_diagram_images/windows-forms-markdownviewer-mermaid.png)
 
-The control loads Mermaid from `cdn.jsdelivr.net` only when the Markdown contains a Mermaid diagram. Ensure the application can access this host for diagrams to render.
-
 Set the viewer's [Style](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_Style).[MermaidStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.MarkdownStyle.html#Syncfusion_WinForms_MarkdownViewer_MarkdownStyle_MermaidStyle) settings to customize the diagram's background and border.
