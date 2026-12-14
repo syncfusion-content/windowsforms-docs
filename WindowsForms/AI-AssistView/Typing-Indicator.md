@@ -13,6 +13,8 @@ Use the [`TypingIndicator`](https://help.syncfusion.com/cr/windowsforms/Syncfusi
 
 The `TypingIndicator` shows an animation representing the AI or user typing a message. The indicator is shown when the [`ShowTypingIndicator`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator) property is set to `true`.
 
+N> When `EnableStreaming` is `true`, which is the default, the control shows the thinking indicator selected by `ThinkingIndicatorMode` while a response is prepared. See [Streaming Text Generation](https://help.syncfusion.com/windowsforms/ai-assistview/streaming-text-generation).
+
 ## Prerequisites
 
 - **Required package:** [Syncfusion.SfAIAssistView.WinForms](https://www.nuget.org/packages/Syncfusion.SfAIAssistView.WinForms) NuGet package.
@@ -68,6 +70,20 @@ public partial class Form1 : Form
 {% endtabs %}
 
 ![Windows Forms AI AssistView control typing indicator](aiassistview_images/windowsforms_aiassistview_typing_indicator.gif)
+
+## Bubble Typing Indicator for Streaming Responses
+
+When streaming is enabled, the control shows an inline shimmer by default. To show the typing-indicator bubble instead, set `ThinkingIndicatorMode` to `BubbleTypingIndicator`:
+
+{% tabs %}
+
+{% highlight c# %}
+sfAIAssistView1.ThinkingIndicatorMode = ThinkingIndicatorMode.BubbleTypingIndicator;
+{% endhighlight %}
+
+{% endtabs %}
+
+The bubble appears at the bottom of the chat while the response is prepared. Other modes, `InlineShimmer` and `None`, are described in [Streaming Text Generation](https://help.syncfusion.com/windowsforms/ai-assistview/streaming-text-generation).
 
 ## Troubleshooting
 

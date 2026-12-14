@@ -32,4 +32,22 @@ AI AssistView is well suited for:
 - **Response toolbar**: Provides Copy, Regenerate, Like, Dislike, and custom action buttons for each bot response. See [Response Toolbar](https://help.syncfusion.com/windowsforms/ai-assistview/response-toolbar).
 - **Stop responding**: Allows users to cancel an in-flight AI response. See [Stop Responding](https://help.syncfusion.com/windowsforms/ai-assistview/stop-responding).
 - **OpenAI integration**: Connect to OpenAI or Azure OpenAI to power responses. See [OpenAI Integration](https://help.syncfusion.com/windowsforms/ai-assistview/open-ai).
+- **Empty View**: Shows a customizable greeting, starter suggestions and a centered composer before the first message. See [Empty View](https://help.syncfusion.com/windowsforms/ai-assistview/empty-view).
+- **Input composer**: Two layouts (`Collapsed` and `Expanded`), styled corners, borders, shadow, focus glow and send button. See [Input Composer](https://help.syncfusion.com/windowsforms/ai-assistview/input-composer).
+- **Streaming text generation**: Reveals bot responses progressively with a thinking indicator, a blinking cursor and host-driven chunk streaming. See [Streaming Text Generation](https://help.syncfusion.com/windowsforms/ai-assistview/streaming-text-generation).
+- **Right-to-left support**: Mirrors the layout, text and composer for right-to-left languages such as Arabic and Hebrew. See [Right-to-Left Support](#right-to-left-support).
 - **Events**: Hook into `PromptRequest`, `ResponseToolBarItemClicked`, and `StopRespondingButtonClicked`. See [Events](https://help.syncfusion.com/windowsforms/ai-assistview/events).
+
+## Right-to-Left Support
+
+Set the `RightToLeft` property to `RightToLeft.Yes` to mirror the control for right-to-left languages. The message bubbles, the composer and the send button follow the reading direction.
+
+{% tabs %}
+
+{% highlight c# %}
+sfAIAssistView1.RightToLeft = RightToLeft.Yes;
+{% endhighlight %}
+
+{% endtabs %}
+
+![Windows Forms AI AssistView with right-to-left layout](aiassistview_images/windowsforms-aiassistview-rtl_support.png)
