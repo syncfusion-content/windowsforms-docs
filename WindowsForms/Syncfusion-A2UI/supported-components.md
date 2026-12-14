@@ -3,7 +3,7 @@ layout: post
 title: Supported Syncfusion® A2UI Components for WinForms | Syncfusion®
 description: Reference guide to all Syncfusion® A2UI for WinForms adapters, grouped by category with A2UI component IDs and brief descriptions.
 control: A2UI Supported Components
-platform: WinForms
+platform: windowsforms
 documentation: ug
 ---
 

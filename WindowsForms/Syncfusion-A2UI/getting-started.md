@@ -3,7 +3,7 @@ layout: post
 title: Getting Started with Syncfusion® A2UI for WinForms | Syncfusion®
 description: Step-by-step guide to install Syncfusion® A2UI for WinForms and render your first A2UI v0.9 surface using Syncfusion® WinForms controls.
 control: A2UI Getting Started
-platform: WinForms
+platform: windowsforms
 documentation: ug
 ---
 
