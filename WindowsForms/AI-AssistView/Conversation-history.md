@@ -48,7 +48,7 @@ N> The names `ai`, `store` and `settings` in the examples are placeholders for y
 - **Resizable pane**: Drag, collapse or expand the pane, and set its width, header text and icon.
 - **One event for all changes**: [ConversationActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationActionInvoked) reports every conversation and group change, and `Deleting` can be canceled.
 
-## 1.Quick start
+## Enabling Conversation History
 
 The following example is a minimal setup. It shows the pane, adds two saved conversations, answers prompts from your own service.
 
@@ -137,7 +137,7 @@ Notes on the example:
 - [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView) can be set before or after the conversations are added.
 - The control creates a conversation when the first message of a new chat is added. Its title is the first user prompt, shortened to 60 characters at a word boundary. A title that you set yourself is never overwritten.
 
-## 2.Concepts
+## Conversation History Concepts
 
 | Term | Meaning |
 | --- | --- |
@@ -147,14 +147,14 @@ Notes on the example:
 | Empty view | What the chat shows when no conversation is open ([SelectedConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_SelectedConversation) is `null`). |
 | Pane states | Expanded (wider than 180 px), Compact (49 to 180 px) and Collapsed (48 px). |
 
-### One message list per conversation
+### Message List per Conversation
 
 Each conversation owns its message list. Opening a conversation points [assist.Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) at that list. Nothing is copied or added again, so the control raises no per-message change notification when the user switches conversations.
 
 This has the following effects on your code:
 
 - `assist.Messages` changes whenever the user opens another conversation or starts a new chat. Read it when you need it. Do not keep it in a field.
-- A `CollectionChanged` handler on a list that you created earlier fires only while that list is on screen. Use [assist.MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged) to follow whichever list is open. See [Event reference](#12-event-reference).
+- A `CollectionChanged` handler on a list that you created earlier fires only while that list is on screen. Use [assist.MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged) to follow whichever list is open. See [Events](https://help.syncfusion.com/windowsforms/ai-assistview/events#conversation-history-events).
 - A new chat reuses the list that you first assigned to `Messages`, as long as no conversation owns it yet. After that, the control creates a new list. If `Messages` is not an `ObservableCollection<object>`, the control copies it and keeps the copy in step.
 
 ### Navigation Drawer Animation
@@ -173,9 +173,9 @@ assist.NavigationDrawerAnimationMode = NavigationDrawerAnimationMode.Immediate;
 
 The pane stays off until you set [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView) to `true`. The [NavigationDrawerAnimationMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationDrawerAnimationMode) property takes a value of the [NavigationDrawerAnimationMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.NavigationDrawerAnimationMode.html) enum.
 
-## 3. Conversations and messages
+## Managing Conversations
 
-### Create, open, save, pin, rename and delete
+### Creating, Opening, Pinning and Deleting Conversations
 
 {% tabs %}
 
@@ -201,7 +201,7 @@ AssistConversationItem saved = assist.SaveCurrentConversation("Optional title");
 - Assign `assist.Conversations = new ObservableCollection<AssistConversationItem>(...)` to replace the whole collection.
 - Pinned conversations are listed first, then the rest by `DateTime`, newest first. A conversation moves to the top of its section when a message is added.
 
-### Cancel or confirm a delete
+### Canceling a Conversation Delete
 
 All conversation and group changes raise one event, [ConversationActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationActionInvoked). Check [e.Action](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionInvokedEventArgs.html#Syncfusion_WinForms_AIAssistView_ConversationActionInvokedEventArgs_Action) to see what happened. For [Deleting](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionType.html#Syncfusion_WinForms_AIAssistView_ConversationActionType_Deleting), set `e.Cancel` to `true` to stop the delete.
 
@@ -229,7 +229,7 @@ assist.ConversationActionInvoked += (s, e) =>
 
 Deleting the open conversation clears the chat and shows the empty view. `SelectedConversation` becomes `null`.
 
-### Hide actions
+### Hiding Conversation Actions
 
 Use [AllowConversationRename](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_AllowConversationRename), [AllowConversationDelete](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_AllowConversationDelete) and [AllowConversationPin](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_AllowConversationPin) to hide actions in the pane.
 
@@ -243,7 +243,7 @@ assist.AllowConversationPin    = false;   // hides Pin and Unpin
 
 {% endtabs %}
 
-### Persist changes
+### Saving Conversation Changes
 
 {% tabs %}
 
@@ -269,7 +269,7 @@ assist.MessagesChanged += (s, e) =>
 
 The control raises [Selected](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionType.html#Syncfusion_WinForms_AIAssistView_ConversationActionType_Selected) after the messages are shown. It does so for a click, for `LoadConversation`, and when the control creates a conversation from the first message of a new chat.
 
-### Placeholder hint for every chat
+### Setting the Placeholder Hint
 
 {% tabs %}
 
@@ -281,11 +281,11 @@ assist.Placeholder = "Ask me anything...";    // gray hint in the empty input bo
 
 [Placeholder](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Placeholder) is a hint in the input box, not a message. To show a starter message in every chat, add a [TextMessage](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.TextMessage.html) as the first item of each conversation's `AssistItems`.
 
-## 4. Replying from your AI service
+## Replying from an AI Service
 
 There are two ways to answer a prompt. Use one of them, not both, or every prompt is answered twice.
 
-### A. PromptRequest (recommended)
+### Replying with the PromptRequest Event
 
 The [PromptRequest](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_PromptRequest) event passes a [PromptRequestEventArgs](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html).
 
@@ -311,7 +311,7 @@ assist.PromptRequest += async (s, e) =>
 - With [e.Handled](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_Handled) set to `false`, the control adds the user message for you, and you add only the reply.
 - Subscribe once. A handler subscribed inside a method that runs on every conversation switch runs several times per prompt. Use a named method and `-=` before `+=` if you cannot avoid that.
 
-### B. MessagesChanged
+### Replying with the MessagesChanged Event
 
 Use this if your existing code reacts to `CollectionChanged` of your own list. [MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged) has the same signature, so the same handler works, but it follows whichever list is open.
 
@@ -334,7 +334,7 @@ assist.MessagesChanged += async (s, e) =>
 
 `MessagesChanged` is not raised when a conversation is only opened.
 
-## 5. Groups
+## Conversation Groups
 
 Groups organize conversations in the pane. Create them from code or let users create them from the conversation menu. A group is an [AssistConversationGroup](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationGroup.html), and the control keeps them in [ConversationGroups](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationGroups).
 
@@ -381,7 +381,7 @@ assist.ConversationActionInvoked += (s, e) =>
 - [IsExpanded](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationGroup.html#Syncfusion_WinForms_AIAssistView_AssistConversationGroup_IsExpanded) on the group is its expanded state. Save and restore it with the group.
 - A conversation whose [GroupId](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.AssistConversationItem.html#Syncfusion_WinForms_AIAssistView_AssistConversationItem_GroupId) names a group that does not exist is shown as ungrouped.
 
-## 6. Navigation pane
+## Customizing the Navigation Pane
 
 {% tabs %}
 
@@ -402,7 +402,7 @@ assist.IsNavigationPaneCollapsed = true;           // collapse; false expands
 
 The pane is configured with [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView), [NavigationPaneWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneWidth), [IsNavigationPaneCollapsed](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_IsNavigationPaneCollapsed), [NavigationPaneSplitterWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneSplitterWidth), [NavigationPaneAnimationDuration](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneAnimationDuration), [ReadingTrackMaxWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ReadingTrackMaxWidth), [ConversationHeaderText](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationHeaderText) and [NavigationHeaderIcon](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationHeaderIcon).
 
-### Pane states
+### Navigation Pane States
 
 | State | Width | What shows |
 | --- | --- | --- |
@@ -423,7 +423,7 @@ settings.PaneCollapsed = assist.IsNavigationPaneCollapsed;
 
 {% endtabs %}
 
-## 7. Saving and restoring state
+## Saving and Restoring Pane State
 
 The control does not save its own state. Keep the pane settings and the open conversation in your application, using public properties such as [NavigationPaneWidth](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationPaneWidth), [IsNavigationPaneCollapsed](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_IsNavigationPaneCollapsed) and [SelectedConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_SelectedConversation).
 
