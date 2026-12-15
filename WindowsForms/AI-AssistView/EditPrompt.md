@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Edit Prompt and Message Actions in Windows Forms AI AssistView | Syncfusion
+title: Edit Prompt in Windows Forms AI AssistView | Syncfusion
 description: Learn how to enable inline prompt editing, message actions, and version navigation in the Syncfusion Windows Forms AI AssistView control.
 platform: windowsforms
 control: SfAIAssistView
 documentation: ug
 ---
 
-# Edit Prompt and Message Actions in Windows Forms AI AssistView
+# Edit Prompt in Windows Forms AI AssistView
 
 This section explains how to let users edit a prompt they already sent, copy it, and move between its edited versions in the Windows Forms [SfAIAssistView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html) control.
 
@@ -111,7 +111,7 @@ int index = sfAIAssistView1.GetMessageVersionIndex(message.Id); // zero-based, -
 
 ![Windows Forms AI AssistView control Version Navigator](aiassistview_images/windowsforms_aiassistview_edit_prompt_version_navigator.png)
 
-## Control when the action bar is visible
+## Configure User Message Action Bar Visibility
 
 Use the `UserMessageActionBarMode` property.
 
@@ -221,7 +221,7 @@ sfAIAssistView1.MessageActionInvoked += (sender, e) =>
 
 {% endtabs %}
 
-## Run an action from code
+## Invoke Message Actions Programmatically
 
 `InvokeMessageAction` runs an action with the same checks and events as a click in the action bar. It runs **synchronously on the UI thread** and returns `void`. Call it only from the UI thread.
 
