@@ -1,17 +1,17 @@
 ---
 layout: post
-title: Input Composer in Windows Forms AI AssistView | Syncfusion
-description: Choose the composer layout, style the input area and send button, and read attachments in the Syncfusion Windows Forms AI AssistView control.
+title: Input View in Windows Forms AI AssistView | Syncfusion
+description: Choose the input view layout, style the input area and send button, and read attachments in the Syncfusion Windows Forms AI AssistView control.
 platform: windowsforms
 control: SfAIAssistView
 documentation: ug
 ---
 
-# Input Composer in Windows Forms AI AssistView
+# Input View in Windows Forms AI AssistView
 
-The input composer is the area where users type a prompt, attach files and send a message. In SfAIAssistView, the composer uses one of two layouts, and you can change its colors, corner radius, shadow, focus glow and send button without changing layout code.
+The input view is the area where users type a prompt, attach files and send a message. In SfAIAssistView, the input view uses one of two layouts, and you can change its colors, corner radius, shadow, focus glow and send button without changing layout code.
 
-This guide explains the layout modes, the composer styling properties, the send button, and how attachments reach your application.
+This guide explains the layout modes, the input view styling properties, the send button, and how attachments reach your application.
 
 ## Prerequisites
 
@@ -32,7 +32,7 @@ using Syncfusion.WinForms.AIAssistView;
 
 ## Input Layout Modes
 
-The [InputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_InputLayoutMode) property selects the composer layout for the active conversation. The Empty View uses the same property unless the [EmptyViewInputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) property is set.
+The [InputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_InputLayoutMode) property selects the input view layout for the active conversation. The Empty View uses the same property unless the [EmptyViewInputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) property is set.
 
 | Mode | Layout |
 |------|--------|
@@ -48,16 +48,16 @@ sfAIAssistView1.EmptyViewInputLayoutMode = InputLayoutMode.Collapsed;   // one r
 
 {% endtabs %}
 
-![Input composer in the Collapsed layout mode](aiassistview_images/windowsforms-aiassistview-emptyviewinputlayoutmode_collapsed.png)
+![Input view in the Collapsed layout mode](aiassistview_images/windowsforms-aiassistview-emptyviewinputlayoutmode_collapsed.png)
 
 The [EmptyViewInputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) property is `null` by default. In that state, the Empty View keeps its two-row look until you set it to `InputLayoutMode.Collapsed`.
 
 ## Send Button Visibility
 
-The [DisableSendButtonWhenEmpty](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_DisableSendButtonWhenEmpty) property controls how the send button looks while the composer is empty.
+The [DisableSendButtonWhenEmpty](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_DisableSendButtonWhenEmpty) property controls how the send button looks while the input view is empty.
 
 - `true` (default): the send button shows in a disabled state from the first paint.
-- `false`: the send button is hidden until the composer has content.
+- `false`: the send button is hidden until the input view has content.
 
 Once you assign the [DisableSendButtonWhenEmpty](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_DisableSendButtonWhenEmpty) property, it takes precedence over `SendButtonVisibilityMode`.
 
@@ -71,9 +71,9 @@ sfAIAssistView1.DisableSendButtonWhenEmpty = false;   // hide the send button un
 
 ## Pending Attachments
 
-The [Attachments](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Attachments) collection holds the files that the user adds before sending. The composer shows each item as a chip in its header. Items come from the built-in `+` menu, or from your application.
+The [Attachments](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Attachments) collection holds the files that the user adds before sending. The input view shows each item as a chip in its header. Items come from the built-in `+` menu, or from your application.
 
-When the user sends the message, the composer copies the [Attachments](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Attachments) collection into `TextMessage.Attachments`, raises the [PromptRequest](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_PromptRequest) event, and then clears the [Attachments](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Attachments) collection. See [Input Toolbar](https://help.syncfusion.com/windowsforms/ai-assistview/input-toolbar) for the attachment workflow and the `AttachmentItem` properties.
+When the user sends the message, the input view copies the [Attachments](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Attachments) collection into `TextMessage.Attachments`, raises the [PromptRequest](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_PromptRequest) event, and then clears the [Attachments](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Attachments) collection. See [Input Toolbar](https://help.syncfusion.com/windowsforms/ai-assistview/input-toolbar) for the attachment workflow and the `AttachmentItem` properties.
 
 - **Track pending files:** subscribe to `CollectionChanged` on `sfAIAssistView1.Attachments` to follow files added or removed before the message is sent.
 - **Pre-fill attachments:** add `AttachmentItem` instances to `sfAIAssistView1.Attachments`.
@@ -135,30 +135,30 @@ sfAIAssistView1.AttachmentButtonClicked += (sender, e) =>
 | `SendButtonAppearance` | `Circle`, `Square` (default), `Custom`. Only `Custom` uses `CornerRadius`. |
 | `SendButtonIconStyle` | `Arrow` (thin-stroke up arrow, default), `FilledArrow` (the solid arrow). |
 
-## Composer Styling
+## Input View Styling
 
-Use the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property to change the composer appearance. Assign a `ComposerStyle` object to the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property of `sfAIAssistView1`. Sizes are in 96-DPI pixels, and they scale with the display DPI.
+Use the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property to change the input view appearance. Assign a `ComposerStyle` object to the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property of `sfAIAssistView1`. Sizes are in 96-DPI pixels, and they scale with the display DPI.
 
 Settings that you leave unset fall back to the existing control properties. Existing applications keep their look.
 
 | Property | Type | Default | Range | Description |
 |----------|------|---------|-------|-------------|
-| `CornerRadius` | `int?` | `null` (uses 18) | 0-40 | Corner radius of the outer composer container. Internal buttons do not use it. |
+| `CornerRadius` | `int?` | `null` (uses 18) | 0-40 | Corner radius of the outer input view container. Internal buttons do not use it. |
 | `TextAreaCornerRadius` | `int` | `0` | 0-40 | Corner radius of the text input area. `0` draws a square area. |
 | `BorderColor` | `Color` | `Color.Empty` (theme border color) | | Border color in the normal state. |
-| `FocusedBorderColor` | `Color` | `Color.Empty` (system highlight) | | Border color while the composer has focus. |
+| `FocusedBorderColor` | `Color` | `Color.Empty` (system highlight) | | Border color while the input view has focus. |
 | `BorderThickness` | `int?` | `null` (uses 1) | 0-4 | Border thickness. `0` hides the border. |
-| `EnableShadow` | `bool` | `false` | | Draws a drop shadow so the composer appears to float. |
+| `EnableShadow` | `bool` | `false` | | Draws a drop shadow so the input view appears to float. |
 | `ShadowColor` | `Color` | `Color.Black` | | Shadow color. |
 | `ShadowOpacity` | `float` | `0.2` | 0-1 | Shadow strength. |
 | `ShadowDepth` | `int` | `4` | 0-24 | Shadow blur extent. The control reserves space for it. |
-| `FocusGlowEnabled` | `bool` | `false` | | Draws a soft glow around the focused composer. |
+| `FocusGlowEnabled` | `bool` | `false` | | Draws a soft glow around the focused input view. |
 | `FocusGlowColor` | `Color` | `Color.Empty` (focused border color) | | Glow color. |
-| `DisabledBorderColor` | `Color` | `Color.Empty` (derived from the border color) | | Border color while the composer is disabled. |
+| `DisabledBorderColor` | `Color` | `Color.Empty` (derived from the border color) | | Border color while the input view is disabled. |
 | `DisabledOpacity` | `float` | `0.5` | 0-1 | Border opacity while disabled. Used when `DisabledBorderColor` is empty. |
 | `MinInputHeight` | `int` | `0` (50, or 56 in the two-row layout) | 0 or more | Minimum height of the input row. |
 | `MaxInputHeight` | `int` | `0` (six lines) | 0 or more | Maximum height of the input row. Text scrolls beyond it. A value below `MinInputHeight` is raised to `MinInputHeight`. |
-| `EnableAnimation` | `bool` | `true` | | Enables composer transitions, such as the send button fade. The Windows animation setting and High Contrast still apply. |
+| `EnableAnimation` | `bool` | `true` | | Enables input view transitions, such as the send button fade. The Windows animation setting and High Contrast still apply. |
 | `AnimationDuration` | `int` | `150` | 0-200 ms | Transition duration. |
 | `SendButtonStyle` | `SendButtonStyle` | New instance | | Style of the send button. See [Send Button Styling](#send-button-styling). |
 
@@ -181,9 +181,9 @@ Set the send button appearance through `ComposerStyle.SendButtonStyle`. Empty co
 | `BorderThickness` | `int` | `0` | 0-4 | Button border thickness. |
 | `ToolTipText` | `string` | `null` (localized `SendButtonName`) | | Tooltip text. |
 
-Both the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property and `SendButtonStyle` raise a `Changed` event. The composer lays out again once for each change, so you can change any setting at run time.
+Both the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property and `SendButtonStyle` raise a `Changed` event. The input view lays out again once for each change, so you can change any setting at run time.
 
-## Example: Floating Composer with a Custom Send Button
+## Example: Floating Input View with a Custom Send Button
 
 {% tabs %}
 
@@ -213,13 +213,13 @@ private void ConfigureComposer()
 
 {% endtabs %}
 
-The composer lays out again when you change any of these settings after assignment. Unchanged settings keep the default look.
+The input view lays out again when you change any of these settings after assignment. Unchanged settings keep the default look.
 
-![Composer with a custom send button](aiassistview_images/windowsforms_aiassistview_inputcomposer.png)
+![Input View with a custom send button](aiassistview_images/windowsforms_aiassistview_inputcomposer.png)
 
 ## Visual Defaults and Migration
 
-- Controls without custom styling keep their original look. The composer padding follows the radius, the two-row minimum height is 56 px, and the Empty View text margins are 8, 10, 8 and 2.
+- Controls without custom styling keep their original look. The input view padding follows the radius, the two-row minimum height is 56 px, and the Empty View text margins are 8, 10, 8 and 2.
 - The roomier spacing, side padding and rounded inner clip apply after you access the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property.
 - The thin-stroke send arrow is the default glyph. This changes the look of the button for all users. To keep the previous solid arrow, set `ComposerStyle.SendButtonStyle.IconStyle` to `SendButtonIconStyle.FilledArrow`.
 - No existing member changed. `SendButtonVisibilityMode` still works. The [DisableSendButtonWhenEmpty](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_DisableSendButtonWhenEmpty) property adds a second way to show the disabled button.
@@ -227,10 +227,3 @@ The composer lays out again when you change any of these settings after assignme
 ```csharp
 sfAIAssistView1.ComposerStyle.SendButtonStyle.IconStyle = SendButtonIconStyle.FilledArrow;
 ```
-
-## Behavior
-
-- **Animation:** the send button fade follows `EnableAnimation` and `AnimationDuration`, which is capped at 200 ms. The Windows animation setting turns the fade off.
-- **Height:** the input grows up to `MaxInputHeight`, which defaults to six lines. After that, the text scrolls.
-- **Right-to-left:** text wrapping follows right-to-left reading order. The attachment button, attachment chips, toolbar and send button mirror with the composer.
-- **Accessibility:** the send button has a localized name and tooltip from `SendButtonName`. When the send button becomes enabled, the control announces it through `SendButtonAvailable`.

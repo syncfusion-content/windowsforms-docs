@@ -220,7 +220,7 @@ sfAIAssistView1.EmptyViewInputLayoutMode = InputLayoutMode.Collapsed;   // Empty
 
 {% endtabs %}
 
-Composer appearance and send button styling are described in [Input Composer](https://help.syncfusion.com/windowsforms/ai-assistview/input-composer).
+Composer appearance and send button styling are described in Input Composer.
 
 ## Returning to the Empty View
 
