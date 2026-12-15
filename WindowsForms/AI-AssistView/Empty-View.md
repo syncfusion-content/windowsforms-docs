@@ -9,14 +9,14 @@ documentation: ug
 
 # Empty View in Windows Forms AI AssistView
 
-The Empty View is the screen that the SfAIAssistView control shows while its `Messages` collection is empty. It shows a greeting above a centered composer. When the first message is added, the control switches to the active conversation layout, and the composer moves to the bottom.
+The Empty View is the screen that the SfAIAssistView control shows while its [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property is empty. It shows a greeting above a centered composer. When the first message is added, the control switches to the active conversation layout, and the composer moves to the bottom.
 
 This guide explains how the Empty View works and how to customize its greeting, suggestions and composer layout.
 
 ## Prerequisites
 
 - An `SfAIAssistView` control named `sfAIAssistView1` is added to the form. See [Getting Started](https://help.syncfusion.com/windowsforms/ai-assistview/getting-started) for setup details.
-- The `Messages` property is bound to a collection that implements `INotifyCollectionChanged`, such as `ObservableCollection<object>`.
+- The [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property is bound to a collection that implements `INotifyCollectionChanged`, such as `ObservableCollection<object>`.
 - The following `using` directives are included in your file:
 
 {% tabs %}
@@ -34,17 +34,13 @@ using Syncfusion.WinForms.AIAssistView;
 
 ## How the Empty View Works
 
-The control chooses its layout from the `Messages` collection:
+The control chooses its layout from the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property:
 
 - **Empty collection:** the control shows the Empty View. The greeting appears above the composer, and the composer is centered.
 - **One or more messages:** the control shows the active conversation. The greeting hides, and the composer docks at the bottom.
 - **`ResetToEmptyView()` or a cleared collection:** the control returns to the Empty View.
 
-The Empty View appears only when `EnableEmptyView` is `true`, which is the default.
-
-## Minimal Setup
-
-The following example starts the control with an empty collection, so the Empty View appears on the first paint.
+The Empty View appears only when the [EnableEmptyView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableEmptyView) property is `true`, which is the default. The following example starts the control with an empty collection, so the Empty View appears on the first paint.
 
 {% tabs %}
 
@@ -66,11 +62,11 @@ public partial class Form1 : Form
 
 {% endtabs %}
 
-The control only needs `Messages` to be a list that raises change notifications. If your project uses another collection type, use that type instead of `ObservableCollection<object>`.
+The control only needs the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property to be a list that raises change notifications. If your project uses another collection type, use that type instead of `ObservableCollection<object>`.
 
 ## Enabling or Disabling the Empty View
 
-`EnableEmptyView` controls whether the Empty View is shown. The default value is `true`. When it is `false`, an empty control shows only the composer, with no greeting.
+The [EnableEmptyView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableEmptyView) property controls whether the Empty View is shown. The default value is `true`. When it is `false`, an empty control shows only the composer, with no greeting.
 
 {% tabs %}
 
@@ -82,7 +78,7 @@ sfAIAssistView1.EnableEmptyView = false;
 
 ## Customizing the Greeting
 
-All greeting settings are on the `EmptyViewSettings` object. Read the object from `sfAIAssistView1.EmptyViewSettings` and change its properties, or assign a new object. Changes apply immediately.
+All greeting settings are on the [EmptyViewSettings](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewSettings) property. Read the object from `sfAIAssistView1.EmptyViewSettings` and change its properties, or assign a new object. Changes apply immediately.
 
 {% tabs %}
 
@@ -135,7 +131,7 @@ The following table lists the greeting settings.
 
 ## Icon Painting and Clicks
 
-The `EmptyViewActionInvoked` event reports actions on the greeting icon. Check `e.Action` to find the action. The `EmptyViewActionInvokedEventArgs.Action` property returns one of the following `EmptyViewAction` values:
+The [EmptyViewActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewActionInvoked) event reports actions on the greeting icon. Check `e.Action` to find the action. The `EmptyViewActionInvokedEventArgs.Action` property returns one of the following `EmptyViewAction` values:
 
 - `IconPaint`: the control asks you to draw the icon. Draw inside `e.Bounds` with `e.Graphics`, then set `e.Handled` to `true` to skip the built-in icon.
 - `IconClicked`: the user clicked the icon.
@@ -204,7 +200,7 @@ sfAIAssistView1.EmptyViewSettings.GreetingContent = greeting;   // replaces the 
 {% endtabs %}
 
 - The control centers the content above the composer. Controls with `AutoSize` use their preferred size. Other controls need a `Width` and `Height`.
-- While `GreetingContent` is set, the title, subtitle, font, color and icon settings are not drawn. `EmptyViewActionInvoked` does not fire for the icon.
+- While `GreetingContent` is set, the title, subtitle, font, color and icon settings are not drawn. The [EmptyViewActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewActionInvoked) event does not fire for the icon.
 - Use a transparent or theme-matching `BackColor`. The control does not set the colors of your content.
 - Your application owns the control. Dispose it when you no longer need it. The view does not dispose it.
 - The greeting hides with the Empty View and shows again after `ResetToEmptyView()` or a cleared collection.
@@ -213,7 +209,7 @@ N> Use `Color.Transparent` for the panel so the theme background shows through.
 
 ## Composer Layout in the Empty View
 
-`EmptyViewInputLayoutMode` sets the composer layout for the Empty View only. When it is `null`, which is the default, the Empty View uses `InputLayoutMode`.
+The [EmptyViewInputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) property sets the composer layout for the Empty View only. When it is `null`, which is the default, the Empty View uses the [InputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_InputLayoutMode) property.
 
 {% tabs %}
 
@@ -226,42 +222,9 @@ sfAIAssistView1.EmptyViewInputLayoutMode = InputLayoutMode.Collapsed;   // Empty
 
 Composer appearance and send button styling are described in [Input Composer](https://help.syncfusion.com/windowsforms/ai-assistview/input-composer).
 
-## Responding to a Prompt
-
-The first user message moves the control from the Empty View to the active conversation. The `PromptRequest` event passes the user message. Add the user message to `Messages`, then add the bot reply.
-
-{% tabs %}
-
-{% highlight c# %}
-private async void sfAIAssistView1_PromptRequest(object sender, PromptRequestEventArgs e)
-{
-    var userMessage = e.Message as TextMessage;
-    if (userMessage == null) return;
-
-    // Adding the first message moves the control to the active conversation.
-    messages.Add(userMessage);
-
-    sfAIAssistView1.ShowTypingIndicator = true;
-    await Task.Delay(800);   // replace with your AI service call
-    sfAIAssistView1.ShowTypingIndicator = false;
-
-    messages.Add(new TextMessage
-    {
-        Author = new Author { Name = "Assistant" },
-        DateTime = DateTime.Now,
-        Text = "You said: " + userMessage.Text,
-        Type = MessageType.Bot
-    });
-}
-{% endhighlight %}
-
-{% endtabs %}
-
-N> The Empty View does not add the message for you. Your handler adds the first message to `Messages`.
-
 ## Returning to the Empty View
 
-`ResetToEmptyView()` clears the conversation and shows the Empty View again. Clearing the `Messages` collection has the same effect.
+`ResetToEmptyView()` clears the conversation and shows the Empty View again. Clearing all items from the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property has the same effect.
 
 {% tabs %}
 
@@ -274,52 +237,4 @@ private void btnReset_Click(object sender, EventArgs e)
 
 {% endtabs %}
 
-## Theme and Right-to-Left Layout
-
-The Empty View follows the theme that the control uses. Set `ThemeName` after you load the theme assembly, as you do for other Syncfusion controls.
-
-{% tabs %}
-
-{% highlight c# %}
-sfAIAssistView1.ThemeName = "Office2019Black";
-sfAIAssistView1.RightToLeft = RightToLeft.Yes;   // mirrors the greeting and composer
-{% endhighlight %}
-
-{% endtabs %}
-
 ![Empty View greeting above the composer](aiassistview_images/windowsforms_aiassistview_emptyview.png)
-
-## API Reference
-
-### SfAIAssistView members
-
-| Member | Type | Description |
-|--------|------|-------------|
-| [`EnableEmptyView`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableEmptyView) | `bool` (default `true`) | Shows or hides the Empty View. |
-| [`EmptyViewSettings`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewSettings) | `EmptyViewSettings` | Greeting settings. Changes apply immediately. |
-| [`EmptyViewInputLayoutMode`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) | `InputLayoutMode?` (default `null`) | Composer layout for the Empty View only. `null` uses `InputLayoutMode`. |
-| `ResetToEmptyView()` | method | Clears the conversation and returns to the Empty View. |
-| [`EmptyViewActionInvoked`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewActionInvoked) | event | Raised for icon painting (`IconPaint`) and icon clicks (`IconClicked`). |
-
-### EmptyViewSettings members
-
-`GreetingTitle`, `GreetingSubTitle`, `GreetingIcon`, `GreetingFont`, `GreetingColor`, `GreetingSubTitleColor`, `GreetingContent`, `ShowGreetingIcon` (default `true`), and `GreetingIconSize` (default `32 x 32`).
-
-### EmptyViewActionInvokedEventArgs members
-
-| Member | Description |
-|--------|-------------|
-| `Action` | `EmptyViewAction.IconPaint` or `EmptyViewAction.IconClicked`. |
-| `Graphics` | Graphics surface used for `IconPaint`. |
-| `Bounds` | Area of the icon used for `IconPaint`. |
-| [`ThemeName`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ThemeName) | Name of the active theme. |
-| `Handled` | Set to `true` to skip the built-in drawing. |
-
-## Troubleshooting
-
-| Issue | Possible Cause | Resolution |
-|-------|----------------|------------|
-| The greeting does not appear | `Messages` already contains items, or `EnableEmptyView` is `false`. | Start with an empty collection and keep `EnableEmptyView` set to `true`. |
-| Changes to `GreetingTitle` have no effect | `GreetingContent` is set, so the built-in greeting is not drawn. | Set `GreetingContent` to `null`, or change the content control instead. |
-| `EmptyViewActionInvoked` does not fire for the icon | `GreetingContent` is set. | Handle clicks on your own control inside `GreetingContent`. |
-| The greeting panel shows a different background | The custom panel uses a fixed `BackColor`. | Set `BackColor` to `Color.Transparent` or match the theme color. |

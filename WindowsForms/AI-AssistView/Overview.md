@@ -36,7 +36,7 @@ AI AssistView is well suited for:
 - **Input composer**: Two layouts (`Collapsed` and `Expanded`), styled corners, borders, shadow, focus glow and send button. See [Input Composer](https://help.syncfusion.com/windowsforms/ai-assistview/input-composer).
 - **Streaming text generation**: Reveals bot responses progressively with a thinking indicator, a blinking cursor and host-driven chunk streaming. See [Streaming Text Generation](https://help.syncfusion.com/windowsforms/ai-assistview/streaming-text-generation).
 - **Right-to-left support**: Mirrors the layout, text and composer for right-to-left languages such as Arabic and Hebrew. See [Right-to-Left Support](#right-to-left-support).
-- **Events**: Hook into `PromptRequest`, `ResponseToolBarItemClicked`, and `StopRespondingButtonClicked`. See [Events](https://help.syncfusion.com/windowsforms/ai-assistview/events).
+- **Events**: Handle the [PromptRequest](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_PromptRequest), [ResponseToolBarItemClicked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ResponseToolBarItemClicked), and [StopRespondingButtonClicked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StopRespondingButtonClicked) events. See [Events](https://help.syncfusion.com/windowsforms/ai-assistview/events).
 
 ## Right-to-Left Support
 

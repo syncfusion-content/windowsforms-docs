@@ -13,23 +13,9 @@ The SfAIAssistView control can show bot responses progressively, the way a perso
 
 Streaming is additive. Existing code keeps working, and no per-message setting is required.
 
-## Contents
+## Quick start
 
-1. [Quick start](#1-quick-start)
-2. [Thinking indicator](#2-thinking-indicator)
-3. [Automatic reveal](#3-automatic-reveal)
-4. [Host-driven (push) streaming](#4-host-driven-push-streaming)
-5. [Cancelling a stream](#5-cancelling-a-stream)
-6. [API reference](#6-api-reference)
-7. [Scenarios](#7-scenarios)
-8. [Accessibility, RTL and reduced motion](#8-accessibility-rtl-and-reduced-motion)
-9. [Known limitations](#9-known-limitations)
-
----
-
-## 1. Quick start
-
-Streaming is on by default. Add the finished reply to `Messages`, and the control reveals it progressively.
+Streaming is on by default. Add the finished reply to the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property, and the control reveals it progressively.
 
 {% tabs %}
 
@@ -50,9 +36,9 @@ viewModel.Chats.Add(new TextMessage
 
 `TextMessage.IsStreamingEnabled` defaults to `true`, so you do not need to set it.
 
-## 2. Thinking indicator
+## Thinking indicator
 
-The `ThinkingIndicatorMode` property selects the indicator that shows while the control waits for a response.
+The [ThinkingIndicatorMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ThinkingIndicatorMode) property selects the indicator that shows while the control waits for a response.
 
 | Value | Behavior |
 |-------|----------|
@@ -62,7 +48,7 @@ The `ThinkingIndicatorMode` property selects the indicator that shows while the 
 
 ### Waiting for a response
 
-Set `ShowTypingIndicator` to `true` before the request, and set it to `false` after the reply is added. In `InlineShimmer` mode, a placeholder bot message shows the shimmer. The placeholder is replaced when the reply is added or the first chunk is pushed, and it is removed when `ShowTypingIndicator` becomes `false`.
+Set the [ShowTypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator) property to `true` before the request, and set it to `false` after the reply is added. In `InlineShimmer` mode, a placeholder bot message shows the shimmer. The placeholder is replaced when the reply is added or the first chunk is pushed, and it is removed when the [ShowTypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator) property becomes `false`.
 
 {% tabs %}
 
@@ -77,7 +63,7 @@ sfAIAssistView1.ShowTypingIndicator = false;
 
 The shimmer stays visible until the first character of the reply appears.
 
-`ShimmerDisplayDurationMs` sets a minimum display time. Time that the placeholder has already been visible counts toward this minimum.
+The [ShimmerDisplayDurationMs](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShimmerDisplayDurationMs) property sets a minimum display time. Time that the placeholder has already been visible counts toward this minimum.
 
 ![Inline shimmer shown while a bot response is prepared](aiassistview_images/windowsforms_aiassistview_text_streaming_inline_Shimmer.gif)
 
@@ -96,9 +82,9 @@ sfAIAssistView1.ShimmerDisplayDurationMs = 800;
 
 {% endtabs %}
 
-## 3. Automatic reveal
+## Automatic reveal
 
-When you add a single bot `TextMessage` that has text to `Messages`, the control reveals the text in steps. Each step adds `StreamingChunkSize` characters, and steps are `StreamingInterval` milliseconds apart. The row keeps a stable width, and only the text grows, so long responses appear without flicker.
+When you add a single bot `TextMessage` that has text to the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property, the control reveals the text in steps. Each step adds the number of characters set by the [StreamingChunkSize](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingChunkSize) property. The [StreamingInterval](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingInterval) property sets the milliseconds between steps. The row keeps a stable width, and only the text grows, so long responses appear without flicker.
 
 {% tabs %}
 
@@ -123,15 +109,15 @@ The following messages are not streamed:
 - Messages with `HasStreamingCompleted = true`. Set this on messages restored from history.
 - Messages with `IsStreamingEnabled = false`.
 - User messages.
-- All messages, when `EnableStreaming` is `false`. The text then shows at once, and the thinking shimmer still works.
+- All messages, when the [EnableStreaming](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableStreaming) property is `false`. The text then shows at once, and the thinking shimmer still works.
 
-Set `StreamingInterval` to `0` to reveal the whole text in one step.
+Set the [StreamingInterval](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingInterval) property to `0` to reveal the whole text in one step.
 
 Only one reveal runs at a time. When a new bot reply arrives during a reveal, the earlier reply finishes at once. Its full text appears, it is marked complete, and its response toolbar appears. Only the newest reply animates. A reveal that reaches the end of its text raises `Completed`, even when the next prompt ends it.
 
 ### Cursor style
 
-`StreamingCursorStyle` selects the cursor shown at the end of the revealed text. The cursor takes the text color.
+The [StreamingCursorStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingCursorStyle) property selects the cursor shown at the end of the revealed text. The cursor takes the text color.
 
 {% tabs %}
 
@@ -151,7 +137,7 @@ sfAIAssistView1.StreamingCursorBlinkInterval = 0;     // solid cursor, no blinki
 
 The cursor is hidden when reduced motion is active.
 
-## 4. Host-driven (push) streaming
+## Host-driven (push) streaming
 
 Use push streaming when your AI service returns chunks. Add an empty bot message, which shows the shimmer. Then append each chunk as it arrives. `AppendStreamingText` is safe to call from any thread. It renders at most once every 16 ms.
 
@@ -175,11 +161,11 @@ private async Task StreamReplyAsync(string prompt)
 
 {% endtabs %}
 
-N> `await foreach` requires C# 8 or later, and an AI service that returns `IAsyncEnumerable<string>`. Your own service may use a different type. Call `AppendStreamingText` for each piece of text that it returns.
+N> `await foreach` requires an AI service that returns `IAsyncEnumerable<string>`. Your own service may use a different type. Call `AppendStreamingText` for each piece of text that it returns.
 
-## 5. Cancelling a stream
+## Canceling a stream
 
-`CancelStreaming` stops the stream, keeps the partial text, and raises `StreamingStateChanged` with `Cancelled`.
+`CancelStreaming` stops the stream, keeps the partial text, and raises the [StreamingStateChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingStateChanged) event with `Cancelled`.
 
 {% tabs %}
 
@@ -189,69 +175,11 @@ sfAIAssistView1.CancelStreaming(msg);
 
 {% endtabs %}
 
-Pressing **Esc** or the Stop button cancels the active stream. A cancelled message keeps its partial text. It hides the response toolbar, and its `HasStreamingCompleted` value stays `false`. If an automatic reveal is running and you call `AppendStreamingText` for the same message, your code takes over, and the text already shown is kept.
+Pressing **Esc** or the Stop button cancels the active stream. A canceled message keeps its partial text. It hides the response toolbar, and its `HasStreamingCompleted` value stays `false`. If an automatic reveal is running and you call `AppendStreamingText` for the same message, your code takes over, and the text already shown is kept.
 
 The built-in Stop button needs no extra code. To stop a stream from your own code, call `CancelStreaming(msg)` and also cancel your service request, so no more chunks arrive. See [Stop Responding](https://help.syncfusion.com/windowsforms/ai-assistview/stop-responding) for the button settings.
 
-## 6. API reference
-
-### SfAIAssistView properties
-
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| [`ThinkingIndicatorMode`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ThinkingIndicatorMode) | `ThinkingIndicatorMode` | `InlineShimmer` | Indicator shown before text starts. |
-| [`ShimmerThinkingText`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShimmerThinkingText) | `string` | `"> thinking"` | Text drawn by the inline shimmer. Localizable. |
-| [`ShimmerBaseColor`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShimmerBaseColor) | `Color` | `Color.Empty` | Gradient base color. Empty uses the theme. |
-| [`ShimmerHighlightColor`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShimmerHighlightColor) | `Color` | `Color.Empty` | Gradient highlight color. Empty uses the theme. |
-| [`ShimmerFillColor`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShimmerFillColor) | `Color` | `Color.Empty` | Shimmer fill color. Empty resolves from the theme. |
-| [`ShimmerSpeed`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShimmerSpeed) | `float` | `0.03` | Sweep speed for each animation tick. |
-| [`ShimmerDisplayDurationMs`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShimmerDisplayDurationMs) | `int` | `800` | Minimum shimmer time before text starts. |
-| [`EnableStreaming`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableStreaming) | `bool` | `true` | Turns the progressive reveal on or off. Turning it off finishes an active reveal at once. |
-| [`StreamingChunkSize`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingChunkSize) | `int` | `4` | Characters revealed in each step. Minimum 1. Surrogate pairs are never split. |
-| [`StreamingInterval`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingInterval) | `int` | `15` | Milliseconds between steps. `0` reveals at once. |
-| [`MaxStreamingChars`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MaxStreamingChars) | `int` | `10000` | Characters revealed progressively. The rest appears at once. |
-| [`StreamingCursorVisible`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingCursorVisible) | `bool` | `true` | Shows the cursor at the end of the revealed text. |
-| [`StreamingCursorStyle`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingCursorStyle) | `StreamingCursorStyle` | `Line` | Cursor shape. `None` hides the cursor. |
-| [`StreamingCursorBlinkInterval`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingCursorBlinkInterval) | `int` | `500` | Blink period in ms. `0` keeps the cursor solid. |
-| [`CanAutoScrollToBottom`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_CanAutoScrollToBottom) | `bool` | `true` | Follows the streaming text while the view is at the bottom. |
-
-### SfAIAssistView methods
-
-| Method | Description |
-|--------|-------------|
-| `AppendStreamingText(TextMessage message, string chunk)` | Appends text to a message. Starts a stream if none is active. Safe to call from any thread. |
-| `CompleteStreaming(TextMessage message)` | Marks the message complete, shows the toolbar, and raises `StreamingStateChanged` with `Completed`. |
-| `CancelStreaming(TextMessage message)` | Stops the stream, keeps the partial text, and raises `StreamingStateChanged` with `Cancelled`. |
-
-### SfAIAssistView events
-
-| Event | Arguments | Raised |
-|-------|-----------|--------|
-| [`StreamingStateChanged`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StreamingStateChanged) | `StreamingStateChangedEventArgs`: `Message`, `Status`, `CurrentText`, `CharactersRevealed`, `TotalCharacters`, `Exception` | On every state change. Read `Status` to tell the changes apart. |
-
-The `StreamingStatus` values are:
-
-| Status | Raised when |
-|--------|-------------|
-| `Progress` | After each rendered batch of text. |
-| `Completed` | All text is shown. This happens after `CompleteStreaming`, or when the last character of an automatic reveal appears. |
-| `Cancelled` | Esc, the Stop button, `CancelStreaming`, or a new prompt that cannot take over the reveal stops the stream. The partial text is kept. |
-| `Error` | Streaming fails. The partial text is kept, and `Exception` is set. |
-
-### TextMessage properties
-
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `IsStreamingEnabled` | `bool` | `true` | Set to `false` to show this message at once. |
-| `HasStreamingCompleted` | `bool` | `false` | Set to `true` for restored history, so the message is never streamed again. |
-
-### Enums
-
-- `ThinkingIndicatorMode`: `None`, `InlineShimmer`, `BubbleTypingIndicator`.
-- `StreamingStatus`: `Progress`, `Completed`, `Cancelled`, `Error`.
-- `StreamingCursorStyle`: `None`, `Line` (default), `Underscore`, `Block`, `Dot`.
-
-## 7. Scenarios
+## Scenarios
 
 **Streaming off, shimmer on.** Responses show at once, and the shimmer shows while the control waits:
 
@@ -331,15 +259,9 @@ sfAIAssistView1.StreamingStateChanged += (s, e) =>
 
 {% endtabs %}
 
-## 8. Accessibility, RTL and reduced motion
+## Accessibility, RTL and reduced motion
 
 - The control has no public property for reduced motion. The shimmer and cursor properties are the only animation settings.
 - The shimmer and cursor follow `RightToLeft`. High Contrast uses system colors.
 - Esc cancels streaming from the keyboard.
 - Strings such as `> thinking` and author names come from the resource file, and you can localize them.
-
-## 9. Known limitations
-
-- While the inline thinking placeholder is visible, it is an item in `Messages`. `Messages.Count` is one higher during that time. The control cannot add the placeholder if `Messages` is read-only or fixed-size.
-- With `BubbleTypingIndicator`, your code still sets `ShowTypingIndicator`.
-- Screen-reader progress announcements, such as "50% complete", are not available yet.
