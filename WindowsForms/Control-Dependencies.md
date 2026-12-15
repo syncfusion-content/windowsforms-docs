@@ -2724,6 +2724,32 @@ Syncfusion.SfListView.WinForms
 
 Refer to [themes section](#themes) for theming assembly references to apply theme.
 
+## SfMarkdownViewer
+
+<table>
+<tr>
+<td>
+{{'**Assembly References**'| markdownify }}
+</td>
+<td>
+{{'**NuGet Package**'| markdownify }}
+</td>
+</tr>
+<tr>
+<td>
+Syncfusion.SfMarkdownViewer.WinForms<br/>
+Syncfusion.Markdown<br/>
+Syncfusion.Shared.Base
+</td>
+<td>
+Syncfusion.SfMarkdownViewer.WinForms<br/>
+Microsoft.Web.WebView2
+</td>
+</tr>
+</table>
+
+**Note:** Install the **Microsoft.Web.WebView2** NuGet package in your application to ensure that all required WebView2 runtime dependencies are included automatically.
+
 ## SfNumericTextBox
 
 <table>
