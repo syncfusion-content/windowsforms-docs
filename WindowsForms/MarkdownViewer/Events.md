@@ -9,8 +9,6 @@ documentation: ug
 
 # Events in Windows Forms Markdown Viewer
 
-The [`SfMarkdownViewer`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html) control provides the [`HyperlinkClicked`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.SfMarkdownViewer.html#Syncfusion_WinForms_MarkdownViewer_SfMarkdownViewer_HyperlinkClicked) event.
-
 ## HyperlinkClicked event
 
 The event occurs when a hyperlink in the rendered document is activated. The [`MarkdownHyperlinkClickedEventArgs`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.MarkdownHyperlinkClickedEventArgs.html) arguments provide the clicked URL through [`Url`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.MarkdownHyperlinkClickedEventArgs.html#Syncfusion_WinForms_MarkdownViewer_MarkdownHyperlinkClickedEventArgs_Url) and let you cancel the default navigation by setting [`Cancel`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.MarkdownViewer.MarkdownHyperlinkClickedEventArgs.html#Syncfusion_WinForms_MarkdownViewer_MarkdownHyperlinkClickedEventArgs_Cancel) to `true`.
