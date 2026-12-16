@@ -32,5 +32,5 @@ AI AssistView is well suited for:
 - **Response toolbar**: Provides Copy, Regenerate, Like, Dislike, and custom action buttons for each bot response. See [Response Toolbar](https://help.syncfusion.com/windowsforms/ai-assistview/response-toolbar).
 - **Stop responding**: Allows users to cancel an in-flight AI response. See [Stop Responding](https://help.syncfusion.com/windowsforms/ai-assistview/stop-responding).
 - **OpenAI integration**: Connect to OpenAI or Azure OpenAI to power responses. See [OpenAI Integration](https://help.syncfusion.com/windowsforms/ai-assistview/open-ai).
-- **Conversation history**: Shows a pane of saved conversations that users can open, search, pin, rename, delete and organize into groups. See [Conversation History](https://help.syncfusion.com/windowsforms/ai-assistview/conversation-history).
+- **Conversation history**: Shows a pane of saved conversations that users can open, search, pin, rename, delete and organize into groups.
 - **Events**: Hook into `PromptRequest`, `ResponseToolBarItemClicked`, `StopRespondingButtonClicked`, `MessagesChanged`, and `ConversationActionInvoked`. See [Events](https://help.syncfusion.com/windowsforms/ai-assistview/events).

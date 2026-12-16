@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Conversation History in Windows Forms AI AssistView | Syncfusion
-description: Learn how to show the conversation history pane, manage conversations and groups, and handle conversation events in the Syncfusion Windows Forms AI AssistView control.
+description: Learn to display the conversation history pane, manage conversations and groups, and handle conversation events in the WinForms AI AssistView control.
 platform: windowsforms
 control: SfAIAssistView
 documentation: ug
@@ -18,7 +18,6 @@ The feature is off by default. Existing applications behave as before until you 
 ## Prerequisites
 
 - **Required package:** [Syncfusion.SfAIAssistView.WinForms](https://www.nuget.org/packages/Syncfusion.SfAIAssistView.WinForms) NuGet package. See [Getting Started](https://help.syncfusion.com/windowsforms/ai-assistview/getting-started) for installation details.
-- A control build that contains the conversation history members, such as [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView), [MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged), [NavigationHeaderIcon](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_NavigationHeaderIcon) and [PromptRequestEventArgs.Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_Messages). Older builds do not have them.
 - `SfAIAssistView` has been created and added to your form.
 - The following `using` directives are included in your file:
 
@@ -39,7 +38,7 @@ using Syncfusion.WinForms.AIAssistView;
 
 N> The names `ai`, `store` and `settings` in the examples are placeholders for your own AI service, storage and settings. They are not part of the control.
 
-## Key capabilities
+## Conversation History and Group Management
 
 - **Conversation list**: Shows saved conversations, newest first, with pinned conversations at the top.
 - **Conversation actions**: Open, rename, pin, unpin and delete a conversation, from the pane or from code.
@@ -137,7 +136,7 @@ Notes on the example:
 - [ShowNavigationView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowNavigationView) can be set before or after the conversations are added.
 - The control creates a conversation when the first message of a new chat is added. Its title is the first user prompt, shortened to 60 characters at a word boundary. A title that you set yourself is never overwritten.
 
-## Conversation History Concepts
+## Understanding Conversation History and Navigation
 
 | Term | Meaning |
 | --- | --- |
@@ -147,7 +146,7 @@ Notes on the example:
 | Empty view | What the chat shows when no conversation is open ([SelectedConversation](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_SelectedConversation) is `null`). |
 | Pane states | Expanded (wider than 180 px), Compact (49 to 180 px) and Collapsed (48 px). |
 
-### Message List per Conversation
+### Managing Message Lists Across Conversations
 
 Each conversation owns its message list. Opening a conversation points [assist.Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) at that list. Nothing is copied or added again, so the control raises no per-message change notification when the user switches conversations.
 
@@ -201,7 +200,7 @@ AssistConversationItem saved = assist.SaveCurrentConversation("Optional title");
 - Assign `assist.Conversations = new ObservableCollection<AssistConversationItem>(...)` to replace the whole collection.
 - Pinned conversations are listed first, then the rest by `DateTime`, newest first. A conversation moves to the top of its section when a message is added.
 
-### Canceling a Conversation Delete
+### Handle conversation deletion with confirmation
 
 All conversation and group changes raise one event, [ConversationActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationActionInvoked). Check [e.Action](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionInvokedEventArgs.html#Syncfusion_WinForms_AIAssistView_ConversationActionInvokedEventArgs_Action) to see what happened. For [Deleting](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.ConversationActionType.html#Syncfusion_WinForms_AIAssistView_ConversationActionType_Deleting), set `e.Cancel` to `true` to stop the delete.
 
