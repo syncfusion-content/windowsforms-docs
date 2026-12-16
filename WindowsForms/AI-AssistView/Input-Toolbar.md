@@ -350,7 +350,7 @@ public partial class Form1 : Form
                 FilePreviewIcon = null
             };
 
-            ShowToastOptions(ToastSeverity.Success, "Uploades successfully.");
+            ShowToastOptions(ToastSeverity.Success, "Uploaded successfully.");
 
             sfaiAssistView1.Attachments.Add(attachment);
         }

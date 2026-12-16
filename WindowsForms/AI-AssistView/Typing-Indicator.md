@@ -9,14 +9,16 @@ documentation: ug
 
 # 	Typing Indicator in Windows Forms AI AssistView
 
-Use the [`TypingIndicator`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_TypingIndicator) property to show a typing indicator while the AI is processing or generating a response, giving users real-time feedback and enhancing conversational flow.
+Use the [TypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_TypingIndicator) property to show a typing indicator while the AI is processing or generating a response, giving users real-time feedback and enhancing conversational flow.
 
-The `TypingIndicator` shows an animation representing the AI or user typing a message. The indicator is shown when the [`ShowTypingIndicator`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator) property is set to `true`.
+The [TypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_TypingIndicator) property shows an animation representing the AI or user typing a message. The indicator is shown when the [ShowTypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator) property is set to `true`.
+
+N> When the [EnableStreaming](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableStreaming) property is `true`, which is the default, the control shows the thinking indicator selected by the [ThinkingIndicatorMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ThinkingIndicatorMode) property while a response is prepared.
 
 ## Prerequisites
 
 - **Required package:** [Syncfusion.SfAIAssistView.WinForms](https://www.nuget.org/packages/Syncfusion.SfAIAssistView.WinForms) NuGet package.
-- A `ViewModel` with `Chats`, `ShowTypingIndicator`, and `CurrentUser` properties exists. See [Getting Started](https://help.syncfusion.com/windowsforms/ai-assistview/getting-started) for setup details.
+- A `ViewModel` with `Chats`, [ShowTypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator), and `CurrentUser` properties exists. See [Getting Started](https://help.syncfusion.com/windowsforms/ai-assistview/getting-started) for setup details.
 - A bot avatar image is added to the project at `Asset\AI_Assist.png`.
 - The following `using` directives are included in your file:
 
@@ -34,7 +36,7 @@ using Syncfusion.WinForms.AIAssistView;
 
 ## Configuring the Typing Indicator
 
-The following example configures the typing indicator's avatar and display text, and binds the `ShowTypingIndicator` property to the `ViewModel`:
+The following example configures the typing indicator's avatar and display text, and binds the [ShowTypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator) property to the `ViewModel`:
 
 {% tabs %}
 
@@ -69,10 +71,24 @@ public partial class Form1 : Form
 
 ![Windows Forms AI AssistView control typing indicator](aiassistview_images/windowsforms_aiassistview_typing_indicator.gif)
 
+## Bubble Typing Indicator for Streaming Responses
+
+When streaming is enabled, the control shows an inline shimmer by default. To show the typing-indicator bubble instead, set the [ThinkingIndicatorMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ThinkingIndicatorMode) property to `BubbleTypingIndicator`:
+
+{% tabs %}
+
+{% highlight c# %}
+sfAIAssistView1.ThinkingIndicatorMode = ThinkingIndicatorMode.BubbleTypingIndicator;
+{% endhighlight %}
+
+{% endtabs %}
+
+The bubble appears at the bottom of the chat while the response is prepared. Other modes, `InlineShimmer` and `None`, are described in Streaming Text Generation.
+
 ## Troubleshooting
 
 | Issue | Possible Cause | Resolution |
 |-------|----------------|------------|
-| The indicator never appears | `ShowTypingIndicator` is not bound, or the bound property is not set to `true`. | Ensure `ShowTypingIndicator = true` is set in the `ViewModel` and the property is bound. |
+| The indicator never appears | [ShowTypingIndicator](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ShowTypingIndicator) is not bound, or the bound property is not set to `true`. | Ensure `ShowTypingIndicator = true` is set in the `ViewModel` and the property is bound. |
 | `FileNotFoundException` for `AI_Assist.png` | The bot avatar image is missing from the project. | Add `AI_Assist.png` to the project's `Asset` folder, or update the path. |
 | The indicator shows the wrong avatar/name | `TypingIndicator.Author` is not set. | Assign an `Author` to `TypingIndicator.Author` before the control is shown. |

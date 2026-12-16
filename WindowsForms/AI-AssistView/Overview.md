@@ -9,7 +9,7 @@ documentation: ug
 
 # About Syncfusion Windows Forms SfAIAssistView Control
 
-The Syncfusion [Windows Forms AI AssistView](https://www.syncfusion.com/winforms-ui-controls/aiassistview) ([SfAIAssistView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html)) control is used to enhance interaction between users and AI services. It offers a user-friendly interface for creating intelligent and responsive applications with AI services. Users can easily customize its appearance.
+The Syncfusion Windows Forms AI AssistView ([SfAIAssistView](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html)) control is used to enhance interaction between users and AI services. It offers a user-friendly interface for creating intelligent and responsive applications with AI services. Users can easily customize its appearance.
 
 ## Prerequisites
 
@@ -32,4 +32,23 @@ AI AssistView is well suited for:
 - **Response toolbar**: Provides Copy, Regenerate, Like, Dislike, and custom action buttons for each bot response. See [Response Toolbar](https://help.syncfusion.com/windowsforms/ai-assistview/response-toolbar).
 - **Stop responding**: Allows users to cancel an in-flight AI response. See [Stop Responding](https://help.syncfusion.com/windowsforms/ai-assistview/stop-responding).
 - **OpenAI integration**: Connect to OpenAI or Azure OpenAI to power responses. See [OpenAI Integration](https://help.syncfusion.com/windowsforms/ai-assistview/open-ai).
-- **Events**: Hook into `PromptRequest`, `ResponseToolBarItemClicked`, and `StopRespondingButtonClicked`. See [Events](https://help.syncfusion.com/windowsforms/ai-assistview/events).
+- **Conversation history**: Shows a pane of saved conversations that users can open, search, pin, rename, delete and organize into groups.
+- **Empty View**: Shows a customizable greeting, starter suggestions and a centered composer before the first message.
+- **Input composer**: Two layouts (`Collapsed` and `Expanded`), styled corners, borders, shadow, focus glow and send button.
+- **Streaming text generation**: Reveals bot responses progressively with a thinking indicator, a blinking cursor and host-driven chunk streaming.
+- **Right-to-left support**: Mirrors the layout, text and composer for right-to-left languages such as Arabic and Hebrew. See [Right-to-Left Support](#right-to-left-support).
+- **Events**: Handle the [PromptRequest](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_PromptRequest), [ResponseToolBarItemClicked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ResponseToolBarItemClicked), [MessagesChanged](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_MessagesChanged), [ConversationActionInvoked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ConversationActionInvoked),  and [StopRespondingButtonClicked](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_StopRespondingButtonClicked) events.
+
+## Right-to-Left Support
+
+Set the `RightToLeft` property to `RightToLeft.Yes` to mirror the control for right-to-left languages. The message bubbles, the composer and the send button follow the reading direction.
+
+{% tabs %}
+
+{% highlight c# %}
+sfAIAssistView1.RightToLeft = RightToLeft.Yes;
+{% endhighlight %}
+
+{% endtabs %}
+
+![Windows Forms AI AssistView with right-to-left layout](aiassistview_images/windowsforms-aiassistview-rtl_support.png)
