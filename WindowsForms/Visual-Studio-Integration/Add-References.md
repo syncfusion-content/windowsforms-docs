@@ -54,7 +54,7 @@ Follow the given steps to add the Syncfusion® references in Visual Studio:
    ![Assembly location option in Syncfusion Reference Manager](Syncfusion-Reference-Manger_images/Syncfusion-Reference-Manger1-img4.png)
 
    
-   N> WinForms (.NET Core 3.1 and .NET 5.0) application in Visual Studio 2019 is supported from version 18.2.0.44, .NET 6.0 application in Visual Studio 2022 is supported from 19.4.0.38, .NET 7.0 application in Visual Studio 2022 is supported from 20.4.0.38, .NET 8.0 application in Visual Studio 2022 is supported from 23.2.4  , .NET 10.0 application in Visual Studio 2026 is supported from 31.2.1 and .NET 11.0 application in Visual Studio 2026 is supported from 35.2.2. The Version combobox is not visible for the NuGet option.
+   N> WinForms (.NET 8.0 application in Visual Studio 2022 is supported from 23.2.4  , .NET 10.0 application in Visual Studio 2026 is supported from 31.2.1 and .NET 11.0 application in Visual Studio 2026 is supported from 35.2.2. The Version combobox is not visible for the NuGet option.
   
 
 4. Choose the required controls that you want to include in the project. Then, click **Done** to add the required assemblies for the selected controls into the project. The following screenshot shows the list of required assemblies for the selected controls to be added.
