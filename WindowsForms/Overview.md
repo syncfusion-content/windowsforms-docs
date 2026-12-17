@@ -7,7 +7,7 @@ control: Introduction
 documentation: ug
 ---
 
-> Starting with the 2027 Volume 1 release, support for .NET 8.0 will be discontinued for WinForms, WPF, WinUI, and Document Processing Libraries. We recommend upgrading to .NET 10.0 or a later version.
+> Starting with the 2027 Volume 1 release, support for .NET 8.0 and .NET 9.0 will be discontinued for WinForms, WPF, WinUI, and Document Processing Libraries. We recommend upgrading to .NET 10.0 or a later version.
 
 # About Syncfusion® Windows Forms Control
 
