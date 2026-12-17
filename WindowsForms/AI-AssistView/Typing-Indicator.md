@@ -83,7 +83,7 @@ sfAIAssistView1.ThinkingIndicatorMode = ThinkingIndicatorMode.BubbleTypingIndica
 
 {% endtabs %}
 
-The bubble appears at the bottom of the chat while the response is prepared. Other modes, `InlineShimmer` and `None`, are described in Streaming Text Generation.
+The bubble appears at the bottom of the chat while the response is prepared. Other modes, `InlineShimmer` and `None`, are described in Text Streaming.
 
 ## Troubleshooting
 
