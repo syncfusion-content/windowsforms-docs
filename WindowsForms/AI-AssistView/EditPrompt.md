@@ -243,12 +243,3 @@ The method throws in these cases:
 | `OperationCanceledException` | A `MessageActionInvoking` handler canceled the action. |
 
 If the action itself fails while running, no exception is thrown. The failure is reported through `MessageActionInvoked` with `Result` set to `failed`.
-
-## Troubleshooting
-
-| Problem | Reason and fix |
-|---|---|
-| No action bar appears. | `EnableUserMessageActionBar` is `false`, or the message is a bot message. |
-| Edit is disabled. | A response is pending or streaming, or the message source is read-only. Wait for the response to finish. |
-| The edited prompt appears twice. | The `PromptRequest` handler added it to `Messages`. Skip adding it when `IsEditedPrompt` is `true`. |
-| `InvokeMessageAction` throws `NullReferenceException`. | The bar is off, the message is not a user message, the action is disabled, or the call came from a background thread. |
