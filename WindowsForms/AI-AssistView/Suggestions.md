@@ -152,11 +152,3 @@ sfAIAssistView1.PromptRequest += (sender, e) =>
 {% endhighlight %}
 
 {% endtabs %}
-
-## Troubleshooting
-
-| Issue | Possible Cause | Resolution |
-|-------|----------------|------------|
-| Suggestions are not displayed | `Suggestion` is reassigned to a new instance after the binding is created, breaking the binding. | Mutate the existing `ObservableCollection` (e.g., `Suggestion.Add(...)`) instead of replacing it. |
-| Suggestions appear only once and then disappear | The collection is reassigned to a new empty instance. | Clear and refill the existing collection rather than reassigning. |
-| `NullReferenceException` when iterating suggestions | The bound `Suggestion` is `null` at the time of binding. | Initialize the collection in the `ViewModel` constructor before binding. |
