@@ -205,7 +205,7 @@ sfAIAssistView1.EmptyViewSettings.GreetingContent = greeting;   // replaces the 
 - Your application owns the control. Dispose it when you no longer need it. The view does not dispose it.
 - The greeting hides with the Empty View and shows again after `ResetToEmptyView()` or a cleared collection.
 
-## Input View in the Empty View
+## Displaying Input View in Empty View
 
 The [EmptyViewInputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) property sets the Input View for the Empty View only. When it is `null`, which is the default, the Empty View uses the [InputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_InputLayoutMode) property.
 
