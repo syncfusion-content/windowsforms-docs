@@ -221,13 +221,3 @@ public partial class Form1 : Form
 ![Windows Forms AI AssistView control open ai](aiassistview_images/windowsforms_aiassistview_openai.gif)
 
 N> You can also explore our [Windows Forms AI AssistView example demos](https://github.com/syncfusion/winforms-demos/tree/master/assistview).
-
-## Troubleshooting
-
-| Issue | Possible Cause | Resolution |
-|-------|----------------|------------|
-| `401 Unauthorized` from OpenAI | The API key is empty or invalid. | Verify `OpenAIApiKey` is set to a valid key from the OpenAI/Azure portal. |
-| `Kernel` cannot be created | Missing `Microsoft.SemanticKernel` package reference. | Install the [Microsoft.SemanticKernel](https://www.nuget.org/packages/Microsoft.SemanticKernel) NuGet package. |
-| No bot response is added to `Chats` | The submitted message's `Author.Name` does not match `CurrentUser.Name`. | Ensure the user is bound via `viewModel.CurrentUser = sfAIAssistView1.User;` so the comparison succeeds. |
-| `Image.FromFile` throws `FileNotFoundException` | The bot avatar image is missing at the referenced path. | Add `AI_Assist.png` to the project's `Asset` folder. |
-

@@ -82,10 +82,3 @@ public partial class Form1 : Form
 {% endhighlight %}
 
 {% endtabs %}
-
-## Troubleshooting
-
-| Issue | Possible Cause | Resolution |
-|-------|----------------|------------|
-| `e.Message` is null at runtime | The bound `Messages` collection contains an item of an unexpected type. | Verify that the `Chats` collection is initialized with `TextMessage` (or other supported) items. |
-| `Handled = true` does not prevent default behavior | The event is raised after the message has already been added to `Messages`. | Subscribe to `PromptRequest` before the user submits a prompt, and set `Handled` inside the handler. |
