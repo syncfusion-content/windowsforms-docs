@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Empty View in Windows Forms AI AssistView | Syncfusion
-description: Customize the Empty View greeting, suggestions and composer layout shown before the first message in the Syncfusion Windows Forms AI AssistView control.
+description: Customize the Empty View greeting, suggestions and Input View shown before the first message in the Syncfusion Windows Forms AI AssistView control.
 platform: windowsforms
 control: SfAIAssistView
 documentation: ug
@@ -11,7 +11,7 @@ documentation: ug
 
 The Empty View is the screen that the SfAIAssistView control shows while its [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property is empty. It shows a greeting above a centered composer. When the first message is added, the control switches to the active conversation layout, and the composer moves to the bottom.
 
-This guide explains how the Empty View works and how to customize its greeting, suggestions and composer layout.
+This guide explains how the Empty View works and how to customize its greeting, suggestions and Input View.
 
 ## Prerequisites
 
@@ -205,16 +205,13 @@ sfAIAssistView1.EmptyViewSettings.GreetingContent = greeting;   // replaces the 
 - Your application owns the control. Dispose it when you no longer need it. The view does not dispose it.
 - The greeting hides with the Empty View and shows again after `ResetToEmptyView()` or a cleared collection.
 
-N> Use `Color.Transparent` for the panel so the theme background shows through.
+## Input View in the Empty View
 
-## Composer Layout in the Empty View
-
-The [EmptyViewInputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) property sets the composer layout for the Empty View only. When it is `null`, which is the default, the Empty View uses the [InputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_InputLayoutMode) property.
+The [EmptyViewInputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EmptyViewInputLayoutMode) property sets the Input View for the Empty View only. When it is `null`, which is the default, the Empty View uses the [InputLayoutMode](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_InputLayoutMode) property.
 
 {% tabs %}
 
 {% highlight c# %}
-sfAIAssistView1.InputLayoutMode = InputLayoutMode.Expanded;             // active conversation
 sfAIAssistView1.EmptyViewInputLayoutMode = InputLayoutMode.Collapsed;   // Empty View: one inline row
 {% endhighlight %}
 
