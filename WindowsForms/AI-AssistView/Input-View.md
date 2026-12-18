@@ -222,7 +222,6 @@ The input view lays out again when you change any of these settings after assign
 - Controls without custom styling keep their original look. The input view padding follows the radius, the two-row minimum height is 56 px, and the Empty View text margins are 8, 10, 8 and 2.
 - The roomier spacing, side padding and rounded inner clip apply after you access the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property.
 - The thin-stroke send arrow is the default glyph. This changes the look of the button for all users. To keep the previous solid arrow, set `ComposerStyle.SendButtonStyle.IconStyle` to `SendButtonIconStyle.FilledArrow`.
-- No existing member changed. `SendButtonVisibilityMode` still works. The [DisableSendButtonWhenEmpty](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_DisableSendButtonWhenEmpty) property adds a second way to show the disabled button.
 
 ```csharp
 sfAIAssistView1.ComposerStyle.SendButtonStyle.IconStyle = SendButtonIconStyle.FilledArrow;
