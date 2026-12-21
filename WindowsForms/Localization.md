@@ -482,6 +482,14 @@ SmithChartLocalizationResourceAccessor.Instance.SetResources(assembly, "namespac
 </tr>
 <tr>
 <td>
+Syncfusion.SfAIAssistView.WinForms
+</td>
+<td>
+SfAIAssistViewLocalizationResourceAccessor.Instance.SetResources(assembly, "namespace");
+</td>
+</tr>
+<tr>
+<td>
 Syncfusion.Spreadsheet.Windows
 </td>
 <td>
