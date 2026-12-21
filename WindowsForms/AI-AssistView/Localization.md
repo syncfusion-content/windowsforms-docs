@@ -11,7 +11,7 @@ documentation: ug
 
 Localization allows the `SfAIAssistView` control to display built-in text, tooltips, messages, and accessibility labels in different languages.
 
-The control supports localization using `.resx` resource files. Applications can also use `ILocalizationProvider` to customize localized strings programmatically.
+The control supports localization using `.resx` resource files. Applications can also use [`ILocalizationProvider`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Windows.Forms.LocalizationProvider.html) to customize localized strings programmatically.
 
 ## How localization works
 
@@ -62,7 +62,7 @@ N> For untranslated strings, remove the entire `<data>` entry from the culture-s
 
 ### Localize when resource file is present in different namespaces or assemblies
 
-If the `.resx` resource files are stored in a different assembly or namespace, register them using `SfAIAssistViewLocalizationResourceAccessor.Instance.SetResources`:
+If the `.resx` resource files are stored in a different assembly or namespace, register them using [`SfAIAssistViewLocalizationResourceAccessor.Instance.SetResources`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Windows.Forms.LocalizationResourceAccessor.html#Syncfusion_Windows_Forms_LocalizationResourceAccessor_SetResources_System_Reflection_Assembly_System_String_):
 
 {% tabs %}
 
@@ -114,11 +114,11 @@ public class AIAssistViewLocalizer : ILocalizationProvider
 
 {% endtabs %}
 
-The `SfAIAssistViewResourceIdentifiers` class provides resource identifiers for the built-in strings.
+The [`SfAIAssistViewResourceIdentifiers`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistViewResourceIdentifiers.html) class provides resource identifiers for the built-in strings.
 
 ### Register the provider
 
-Assign the custom localization provider before creating the control.
+Assign the custom localization provider using [`LocalizationProvider.Provider`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Windows.Forms.LocalizationProvider.html) before creating the control.
 
 {% tabs %}
 
