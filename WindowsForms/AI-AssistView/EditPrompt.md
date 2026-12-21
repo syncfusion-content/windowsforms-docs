@@ -26,7 +26,7 @@ The action bar is shown for user messages only. It never appears on bot messages
 
 ## Enable the action bar
 
-Set the `EnableUserMessageActionBar` property to `true`. The default value is `false`, so existing applications look the same until you turn it on.
+Set the [`EnableUserMessageActionBar`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableUserMessageActionBar) property to `true`. The default value is `false`, so existing applications look the same until you turn it on.
 
 {% tabs %}
 
@@ -53,7 +53,7 @@ The **Send** button in the inline editor is disabled while a response is pending
 
 ### Handle an edited prompt
 
-An edited prompt arrives in the same `PromptRequest` event as a new prompt. Use `IsEditedPrompt` to tell them apart.
+An edited prompt arrives in the same [`PromptRequest`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_PromptRequest) event as a new prompt. Use [`IsEditedPrompt`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.PromptRequestEventArgs.html#Syncfusion_WinForms_AIAssistView_PromptRequestEventArgs_IsEditedPrompt) to tell them apart.
 
 {% tabs %}
 
@@ -80,7 +80,7 @@ sfAIAssistView1.PromptRequest += async (sender, e) =>
 
 ### Save an edit without sending it
 
-Set `AutoSubmitAfterEdit` to `false` to store the edit as a new version without raising `PromptRequest`. The edited text stays in place and no new response is requested.
+Set [`AutoSubmitAfterEdit`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.InlineEditorSettings.html#Syncfusion_WinForms_AIAssistView_InlineEditorSettings_AutoSubmitAfterEdit) to `false` to store the edit as a new version without raising `PromptRequest`. The edited text stays in place and no new response is requested.
 
 {% tabs %}
 
@@ -94,8 +94,8 @@ sfAIAssistView1.InlineEditorSettings.AutoSubmitAfterEdit = false;
 
 Each sent edit adds a version. The action bar shows previous and next buttons, with the position such as `2 / 3`, when a message has more than one version. Switching version shows that version's prompt and the bot response that belongs to it.
 
-* Set `InlineEditorSettings.ShowVersionNavigator` to `false` to hide the navigator.
-* Set `InlineEditorSettings.MaxVersions` to limit how many versions a message keeps. `0` means unlimited. A value above `0` is raised to at least `2`.
+* Set [`InlineEditorSettings.ShowVersionNavigator`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.InlineEditorSettings.html#Syncfusion_WinForms_AIAssistView_InlineEditorSettings_ShowVersionNavigator) to `false` to hide the navigator.
+* Set [`InlineEditorSettings.MaxVersions`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.InlineEditorSettings.html#Syncfusion_WinForms_AIAssistView_InlineEditorSettings_MaxVersions) to limit how many versions a message keeps. `0` means unlimited. A value above `0` is raised to at least `2`.
 
 {% tabs %}
 
@@ -113,7 +113,7 @@ int index = sfAIAssistView1.GetMessageVersionIndex(message.Id); // zero-based, -
 
 ## Configure User Message Action Bar Visibility
 
-Use the `UserMessageActionBarMode` property.
+Use the [`UserMessageActionBarMode`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.UserMessageActionBarMode.html) property.
 
 | Value | Behavior |
 |---|---|
@@ -132,7 +132,7 @@ sfAIAssistView1.UserMessageActionBarMode = UserMessageActionBarMode.AlwaysVisibl
 
 ## Customize the inline editor
 
-Use `InlineEditorSettings`. Leave a color as `Color.Empty` to use the theme color.
+Use [`InlineEditorSettings`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.InlineEditorSettings.html). Leave a color as `Color.Empty` to use the theme color.
 
 {% tabs %}
 
@@ -166,7 +166,7 @@ The action buttons expose their name, state and tooltip to screen readers throug
 
 ### MessageActionInvoking
 
-Occurs before an action runs, whether the user clicked it or your code called `InvokeMessageAction`. The event data is `MessageActionInvokingEventArgs`, which derives from `CancelEventArgs`.
+Occurs before an action runs, whether the user clicked it or your code called `InvokeMessageAction`. The event data is [`MessageActionInvokingEventArgs`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.MessageActionInvokingEventArgs.html), which derives from `CancelEventArgs`.
 
 | Property | Type | Description |
 |---|---|---|
@@ -197,7 +197,7 @@ sfAIAssistView1.MessageActionInvoking += (sender, e) =>
 
 ### MessageActionInvoked
 
-Occurs after an action ran, whether it succeeded or failed. It cannot be canceled. The event data is `MessageActionInvokedEventArgs`.
+Occurs after an action ran, whether it succeeded or failed. It cannot be canceled. The event data is [`MessageActionInvokedEventArgs`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.MessageActionInvokedEventArgs.html).
 
 | Property | Type | Description |
 |---|---|---|
@@ -223,7 +223,7 @@ sfAIAssistView1.MessageActionInvoked += (sender, e) =>
 
 ## Invoke Message Actions Programmatically
 
-`InvokeMessageAction` runs an action with the same checks and events as a click in the action bar. It runs **synchronously on the UI thread** and returns `void`. Call it only from the UI thread.
+[`InvokeMessageAction`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_InvokeMessageAction_System_String_System_String_) runs an action with the same checks and events as a click in the action bar. It runs **synchronously on the UI thread** and returns `void`. Call it only from the UI thread.
 
 {% tabs %}
 
