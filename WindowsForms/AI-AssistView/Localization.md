@@ -1,4 +1,4 @@
-﻿---
+---
 layout: post
 title: Localization in Windows Forms AI AssistView | Syncfusion
 description: Learn how to localize built-in labels, tooltips, and accessibility strings in the Syncfusion Windows Forms AI AssistView control.
