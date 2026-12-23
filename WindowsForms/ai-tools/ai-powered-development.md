@@ -71,7 +71,7 @@ I need a Syncfusion WinForms DataGrid component with the following specification
 - Implementation language: C# with Designer or code-behind
 - Dependencies: Identify and use the correct from https://help.syncfusion.com/windowsforms/control-dependencies
 
-Reference: https://help.syncfusion.com/windowsforms/datagrid/gettingstarted
+Reference: https://help.syncfusion.com/grid-sdk/winforms/data-grid/gettingstarted
 ```
 
 ### IDE-Based AI
