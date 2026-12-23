@@ -81,7 +81,7 @@ background-color:transparent!important;
 
 
   <tr>
-    <td> <a id="anchor" aria-label="Get started with DataGrid" href="https://help.syncfusion.com/windowsforms/datagrid/gettingstarted">DataGrid</a> </td>
+    <td> <a id="anchor" aria-label="Get started with DataGrid" href="https://help.syncfusion.com/grid-sdk/winforms/data-grid/gettingstarted">DataGrid</a> </td>
     <td> <a id="anchor" aria-label="Get started with Docking Manager" href="https://help.syncfusion.com/windowsforms/docking-manager/getting-started">Docking Manager</a> </td>
     <td> <a id="anchor" aria-label="Get started with TabControl" href="https://help.syncfusion.com/windowsforms/tabcontrol/getting-started">TabControl</a> </td>
     <td> <a id="anchor" aria-label="Get started with MaskedTextBox" href="https://help.syncfusion.com/windowsforms/maskedtextbox/getting-started">MaskedTextBox</a> </td>
@@ -93,7 +93,7 @@ background-color:transparent!important;
     <td> <a id="anchor" aria-label="Get started with AutoComplete" href="https://help.syncfusion.com/windowsforms/autocomplete/getting-started">AutoComplete</a> </td>
   </tr>
   <tr>
-    <td> <a id="anchor" aria-label="Get started with Pivot Grid" href="https://help.syncfusion.com/windowsforms/pivot-grid/getting-started">Pivot Grid</a> </td>
+    <td> <a id="anchor" aria-label="Get started with Pivot Grid" href="https://help.syncfusion.com/grid-sdk/winforms/pivot-table/getting-started">Pivot Grid</a> </td>
     <td> <a id="anchor" aria-label="Get started with Border Layout" href="https://help.syncfusion.com/windowsforms/layoutmanagers/borderlayout/gettingstarted">Border Layout</a> </td>
     <td> <a id="anchor" aria-label="Get started with TreeView" href="https://help.syncfusion.com/windowsforms/treeview/getting-started">TreeView</a> </td>
     <td> <a id="anchor" aria-label="Get started with CheckBox" href="https://help.syncfusion.com/windowsforms/checkbox/getting-started">CheckBox</a> </td>
