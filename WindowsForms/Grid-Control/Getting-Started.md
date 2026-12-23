@@ -21,7 +21,7 @@ Essential<sup>®</sup> Grid includes a trio of grid controls as well as many oth
 
 [GridControl](https://help.syncfusion.com/windowsforms/grid-control/getting-started): A cell oriented grid that contain its own data. Does not need to be bound to a data source. Easily customize down to the cell level. Used in a [virtual manner](https://help.syncfusion.com/windowsforms/grid-control/virtual-grid) such that, it can bind to any type of data source.
 
-[SfDataGrid](https://help.syncfusion.com/windowsforms/datagrid/overview): Designed based on column-oriented architecture that provides support to customize the grid easily. Used to display collection of data in rows and columns.
+[SfDataGrid](https://help.syncfusion.com/grid-sdk/winforms/data-grid/overview): Designed based on column-oriented architecture that provides support to customize the grid easily. Used to display collection of data in rows and columns.
 
 <table>
 <tr>
