@@ -15,12 +15,13 @@ Streaming is additive. Existing code keeps working, and no per-message setting i
 
 ## Quick start
 
-Streaming is on by default. Add the finished reply to the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property, and the control reveals it progressively.
+Streaming is off by default and must be enabled. Set the [EnableStreaming](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableStreaming) property to `true`, then add the finished reply to the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property, and the control reveals it progressively.
 
 {% tabs %}
 
 {% highlight c# %}
-// Defaults: streaming on, inline shimmer for "> thinking", cursor on.
+// Enable streaming first. The inline shimmer for "> thinking" and the cursor are on by default.
+sfAIAssistView1.EnableStreaming = true;
 sfAIAssistView1.User = new Author { Name = "User" };
 
 // Add the finished reply. The control reveals it progressively.
@@ -34,7 +35,7 @@ viewModel.Chats.Add(new TextMessage
 
 {% endtabs %}
 
-`TextMessage.IsStreamingEnabled` defaults to `true`, so you do not need to set it.
+Set `TextMessage.IsStreamingEnabled` to `true` on each bot message that should stream.
 
 ## Thinking indicator
 
