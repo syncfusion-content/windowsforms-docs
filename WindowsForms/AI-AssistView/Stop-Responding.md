@@ -11,26 +11,11 @@ documentation: ug
 
 The [`SfAIAssistView`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html) control includes a **Stop Responding** feature that allows users to cancel an ongoing AI response by clicking the **Stop Responding** button. This feature ensures that users can interrupt the response if it is no longer needed.
 
-## Prerequisites
-
-- `SfAIAssistView` has been created and added to your form. See [Getting Started](https://help.syncfusion.com/windowsforms/ai-assistview/getting-started) for setup details.
-- A `ViewModel` is bound to the control via the `Messages` property. See [OpenAI Integration](https://help.syncfusion.com/windowsforms/ai-assistview/open-ai) for a working example of an in-flight bot response that can be canceled.
-- The following `using` directives are included in your file:
-
-{% tabs %}
-
-{% highlight c# %}
-using System;
-using System.Threading;
-using System.Threading.Tasks;
-using Syncfusion.WinForms.AIAssistView;
-{% endhighlight %}
-
-{% endtabs %}
+![Windows Forms AI AssistView control StopResponding](aiassistview_images/windowsforms_aiassistview_stopresponding.png)
 
 ## Enabling the Stop Responding Button
 
-By default, the Stop Responding button is not displayed. To enable it, set the `EnableStopResponding` property to `true`.
+The `EnableStopResponding` property is `true` by default, so the Stop Responding button is displayed. To hide the button, set the `EnableStopResponding` property to `false`.
 
 {% tabs %}
 
@@ -41,8 +26,6 @@ sfAIAssistView1.EnableStopResponding = true;
 {% endhighlight %}
 
 {% endtabs %}
-
-![Windows Forms AI AssistView control StopResponding](aiassistview_images/windowsforms_aiassistview_stopresponding.png)
 
 The button is displayed when `EnableStopResponding` is set to `true`.
 
