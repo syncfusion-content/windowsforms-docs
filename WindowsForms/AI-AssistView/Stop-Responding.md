@@ -15,7 +15,7 @@ The [`SfAIAssistView`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Wi
 
 ## Enabling the Stop Responding Button
 
-The `EnableStopResponding` property is `true` by default, so the Stop Responding button is displayed. To hide the button, set the `EnableStopResponding` property to `false`.
+The [`EnableStopResponding`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableStopResponding) property is `true` by default, so the Stop Responding button is displayed. To hide the button, set the `EnableStopResponding` property to `false`.
 
 {% tabs %}
 
@@ -26,8 +26,6 @@ sfAIAssistView1.EnableStopResponding = true;
 {% endhighlight %}
 
 {% endtabs %}
-
-The button is displayed when `EnableStopResponding` is set to `true`.
 
 ## Stop Responding Event
 
