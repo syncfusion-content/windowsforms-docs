@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Streaming Text Generation in Windows Forms AI AssistView | Syncfusion
+title: Text Streaming Generation in Windows Forms AI AssistView | Syncfusion
 description: Reveal bot responses progressively with a thinking indicator, blinking cursor and host-driven streaming in the Syncfusion Windows Forms AI AssistView control.
 platform: windowsforms
 control: SfAIAssistView
 documentation: ug
 ---
 
-# Streaming Text Generation in Windows Forms AI AssistView
+# Text Streaming Generation in Windows Forms AI AssistView
 
 The SfAIAssistView control can show bot responses progressively, the way a person types. While a response is being prepared, the control shows a thinking indicator. When text arrives, the control reveals it with a blinking cursor. Your application can also push chunks as they arrive from an AI service.
 
@@ -15,12 +15,13 @@ Streaming is additive. Existing code keeps working, and no per-message setting i
 
 ## Quick start
 
-Streaming is on by default. Add the finished reply to the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property, and the control reveals it progressively.
+Streaming is off by default and must be enabled. Set the [EnableStreaming](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_EnableStreaming) property to `true`, then add the finished reply to the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property, and the control reveals it progressively.
 
 {% tabs %}
 
 {% highlight c# %}
-// Defaults: streaming on, inline shimmer for "> thinking", cursor on.
+// Enable streaming first. The inline shimmer for "> thinking" and the cursor are on by default.
+sfAIAssistView1.EnableStreaming = true;
 sfAIAssistView1.User = new Author { Name = "User" };
 
 // Add the finished reply. The control reveals it progressively.
@@ -34,7 +35,7 @@ viewModel.Chats.Add(new TextMessage
 
 {% endtabs %}
 
-`TextMessage.IsStreamingEnabled` defaults to `true`, so you do not need to set it.
+Set `TextMessage.IsStreamingEnabled` to `true` on each bot message that should stream.
 
 ## Thinking indicator
 
@@ -179,9 +180,9 @@ Pressing **Esc** or the Stop button cancels the active stream. A canceled messag
 
 The built-in Stop button needs no extra code. To stop a stream from your own code, call `CancelStreaming(msg)` and also cancel your service request, so no more chunks arrive. See [Stop Responding](https://help.syncfusion.com/windowsforms/ai-assistview/stop-responding) for the button settings.
 
-## Scenarios
+## Common configurations
 
-**Streaming off, shimmer on.** Responses show at once, and the shimmer shows while the control waits:
+To show responses at once, turn streaming off. The shimmer still shows while the control waits for a reply:
 
 {% tabs %}
 
@@ -192,7 +193,7 @@ sfAIAssistView1.ThinkingIndicatorMode = ThinkingIndicatorMode.InlineShimmer;
 
 {% endtabs %}
 
-**Classic bubble.** Use the typing-indicator bubble instead of the inline shimmer:
+To show the typing-indicator bubble instead of the inline shimmer, set the mode to `BubbleTypingIndicator`:
 
 {% tabs %}
 
@@ -202,7 +203,7 @@ sfAIAssistView1.ThinkingIndicatorMode = ThinkingIndicatorMode.BubbleTypingIndica
 
 {% endtabs %}
 
-**Fast, no animation.** Reveal the text at once and hide the indicator:
+To reveal text at once with no animation, set the interval to `0` and turn the indicator off:
 
 {% tabs %}
 
@@ -213,7 +214,7 @@ sfAIAssistView1.ThinkingIndicatorMode = ThinkingIndicatorMode.None;
 
 {% endtabs %}
 
-**Restoring history.** Set `HasStreamingCompleted` to `true` on each message, so the control does not stream it again:
+When you restore saved chats, set `HasStreamingCompleted` to `true` on each message. The control then shows the text at once instead of streaming it again:
 
 {% tabs %}
 
@@ -229,7 +230,7 @@ foreach (var item in history)
 
 {% endtabs %}
 
-**Opt one message out.** Show a single message at once:
+To show one message at once, set `IsStreamingEnabled` to `false` on that message:
 
 {% tabs %}
 
@@ -245,7 +246,7 @@ viewModel.Chats.Add(new TextMessage
 
 {% endtabs %}
 
-**Handling failures.** Log the error and keep the partial text:
+To handle a failed stream, log the error. The partial text stays on screen:
 
 {% tabs %}
 

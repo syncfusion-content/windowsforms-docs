@@ -13,7 +13,7 @@ Localization allows the `SfAIAssistView` control to display built-in text, toolt
 
 The control supports localization using `.resx` resource files. Applications can also use [`ILocalizationProvider`](https://help.syncfusion.com/cr/windowsforms/Syncfusion.Windows.Forms.LocalizationProvider.html) to customize localized strings programmatically.
 
-## How localization works
+## Overview
 
 The control retrieves localized strings based on `CultureInfo.CurrentUICulture`.
 
