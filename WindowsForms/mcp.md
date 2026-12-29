@@ -15,8 +15,8 @@ These tools speed up development and reinforce best practices for Syncfusion com
 
 **Connection options**
 
-- **Remote HTTPS:** Connects your MCP client to the hosted Syncfusion MCP Server through a Streamable HTTP endpoint.
-- **STDIO:** Runs the MCP Server locally through Node.js and your MCP client configuration.
+- **Remote HTTPS:** Connects to the hosted Syncfusion MCP Server through a Streamable HTTP endpoint.
+- **STDIO:** Runs the platform MCP Server locally through the MCP client configuration.
 
 The remote HTTPS connection provides documentation search, package upgrade planning, upgrade guides, license management, and the guided upgrade prompt. The STDIO connection provides documentation search.
 
@@ -65,7 +65,7 @@ Create a configuration file in your project folder to connect to the hosted serv
 // Create a .vscode/mcp.json file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-winforms-mcp": {
       "type": "http",
       "url": "https://mcp.syncfusion.com/mcp"
@@ -130,7 +130,7 @@ Create a configuration file in your project folder to install the server for you
 // Create a `.vscode/mcp.json` file in your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-winforms-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -149,7 +149,7 @@ Create a configuration file in your project folder to install the server for you
 // For BoldCreate desktop application create a `.boldcreate/mcp.json` file in the root of your workspace:
 
 {
-  "servers": {
+  "mcpServers": {
     "sf-winforms-mcp": {
       "type": "stdio",
       "command": "dnx",
@@ -226,7 +226,7 @@ You can install the Syncfusion WinForms MCP server as a local tool without a glo
 
     ````json
     {
-      "servers": {
+      "mcpServers": {
         "sf-winforms-mcp": {
           "type": "stdio",
           "command": "dotnet",
