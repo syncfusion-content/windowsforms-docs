@@ -183,7 +183,7 @@ Set the send button appearance through `ComposerStyle.SendButtonStyle`. Empty co
 
 Both the [ComposerStyle](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_ComposerStyle) property and `SendButtonStyle` raise a `Changed` event. The input view lays out again once for each change, so you can change any setting at run time.
 
-## Example: Floating Input View with a Custom Send Button
+## Floating Input View with a Custom Send Button
 
 {% tabs %}
 

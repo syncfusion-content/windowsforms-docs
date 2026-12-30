@@ -32,7 +32,7 @@ using Syncfusion.WinForms.AIAssistView;
 
 {% endtabs %}
 
-## How the Empty View Works
+## Displaying the Empty View
 
 The control chooses its layout from the [Messages](https://help.syncfusion.com/cr/windowsforms/Syncfusion.WinForms.AIAssistView.SfAIAssistView.html#Syncfusion_WinForms_AIAssistView_SfAIAssistView_Messages) property:
 

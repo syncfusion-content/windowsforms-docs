@@ -210,11 +210,3 @@ private void UpdateToolbarForLatestMessage()
 {% endtabs %}
 
 Call `UpdateToolbarForLatestMessage` whenever a new bot response is added (for example, in the `Chats_CollectionChanged` handler used in the OpenAI integration).
-
-## Troubleshooting
-
-| Issue | Possible Cause | Resolution |
-|-------|----------------|------------|
-| `e.ToolBarItem` is `null` | The clicked item is not a known toolbar item, or the default items have been replaced. | Null-check `e.ToolBarItem` and ensure the item is registered in `ResponseToolBarItems`. |
-| `GetToolBarItem` returns `null` | The message has no toolbar (e.g., user message) or the item name does not match. | Ensure the message is a bot response with the toolbar visible, and verify the item name. |
-| `messagesList[1]` throws `ArgumentOutOfRangeException` | The `Messages` collection has fewer than 2 items. | Guard the index with a length check, as shown in the example. |
