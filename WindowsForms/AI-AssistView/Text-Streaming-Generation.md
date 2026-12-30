@@ -1,13 +1,21 @@
 ---
 layout: post
+<<<<<<<< HEAD:WindowsForms/AI-AssistView/Text-Streaming.md
+title: Text Streaming in Windows Forms AI AssistView | Syncfusion
+========
 title: Text Streaming Generation in Windows Forms AI AssistView | Syncfusion
+>>>>>>>> origin/hotfix/hotfix-v36.1.28:WindowsForms/AI-AssistView/Text-Streaming-Generation.md
 description: Reveal bot responses progressively with a thinking indicator, blinking cursor and host-driven streaming in the Syncfusion Windows Forms AI AssistView control.
 platform: windowsforms
 control: SfAIAssistView
 documentation: ug
 ---
 
+<<<<<<<< HEAD:WindowsForms/AI-AssistView/Text-Streaming.md
+# Text Streaming in Windows Forms AI AssistView
+========
 # Text Streaming Generation in Windows Forms AI AssistView
+>>>>>>>> origin/hotfix/hotfix-v36.1.28:WindowsForms/AI-AssistView/Text-Streaming-Generation.md
 
 The SfAIAssistView control can show bot responses progressively, the way a person types. While a response is being prepared, the control shows a thinking indicator. When text arrives, the control reveals it with a blinking cursor. Your application can also push chunks as they arrive from an AI service.
 
