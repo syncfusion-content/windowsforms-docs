@@ -33,11 +33,8 @@ Select the target framework.
 
     * .NET 10 (`net10.0`), the default
     * .NET 11 (`net11.0`)
-    * .NET 9 (`net9.0`)
-    * .NET 8 (`net8.0`)
     * .NET Framework 4.8 (`net48`)
     * .NET Framework 4.7 (`net47`)
-    * .NET Framework 4.6.2 (`net462`)
 
 4. **Theme:**
 
@@ -139,7 +136,7 @@ C# and VB.
 
 **Which target frameworks are supported?**
 
-.NET Framework 4.6.2 (`net462`), 4.7 (`net47`), 4.8 (`net48`), and .NET 8 (`net8.0`), .NET 9 (`net9.0`), .NET 10 (`net10.0`), .NET 11 (`net11.0`). Unsupported selections fail validation rather than changing the request.
+.NET Framework 4.7 (`net47`), 4.8 (`net48`), and .NET 10 (`net10.0`), .NET 11 (`net11.0`). Unsupported selections fail validation rather than changing the request.
 
 **Which theme is supported?**
 
